@@ -1,0 +1,17 @@
+# Ignore virtual environments
+venv/
+.venv/
+env/
+
+
+# Ignore Python bytecode files
+*.pyc
+*.pyo
+__pycache__/    
+
+
+#ignore configuration files
+*.ini
+
+#Ignore environment files
+.env
