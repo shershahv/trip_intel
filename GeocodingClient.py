@@ -1,6 +1,5 @@
 import json
 import os
-import sys
 
 import requests
 from dotenv import load_dotenv
@@ -9,41 +8,74 @@ from requests.exceptions import HTTPError, Timeout
 load_dotenv()
 
 geoapify_api_key = os.getenv("GEOAPIFY_API_KEY")
-try:
-    response = requests.get(
-        "https://api.geoapify.com/v1/geocode/search",
-        params={"text": "Springfield", "apiKey": geoapify_api_key},
-        timeout=10,  # Set a timeout of 10 seconds
-    )
-    response.raise_for_status()  # Raise an exception for HTTP errors
-except HTTPError as http_err:
-    print(f"HTTP error occurred: {http_err}")
-    sys.exit(1)
-except Timeout as timeout_err:
-    print(f"Request timed out: {timeout_err}")
-    sys.exit(1)
-else:
-    print("Request successful")
 
 
-try:
-    response_json = response.json()
+class GeocodingClient:
+    def __init__(self, api_key,api_timeout=10):
+        self.api_key = api_key
+        self.api_url = "https://api.geoapify.com/v1/geocode/search"
+        self.api_timeout = api_timeout
+
+    def search(self,location):
+        try:
+            response = requests.get(
+                    self.api_url,
+                    params={"text": location, "apiKey": self.api_key},
+                    timeout=self.api_timeout  
+                )
+            response.raise_for_status() # Raise an exception for HTTP errors
+        except HTTPError as http_err:
+            print(f"HTTP error occurred: {http_err}")
+            raise
+        except Timeout as timeout_err:
+            print(f"Request timed out: {timeout_err}")
+            raise
+        
+
+        try:
+            response_json = response.json()
+            
+        except json.JSONDecodeError:
+            print("Error: Failed to decode JSON response")
+            raise
+
+        return self.parse_results(response_json)
+
+
+
+    def parse_results(self, response_json):
+        location_results = []
+        if response_json.get("features"):
+            for location in response_json.get("features"):
+                properties = location.get("properties")
+                name = properties.get("name")
+                country = properties.get("country")
+                state = properties.get("state")
+                longitude = properties.get("lon")
+                latitude = properties.get("lat")
+                result_type = properties.get("result_type")
+                formatted = properties.get("formatted")
+                location_results.append(
+                    {
+                        "name": name,
+                        "country": country,
+                        "state": state,
+                        "longitude": longitude,
+                        "latitude": latitude,
+                        "result_type": result_type,
+                        "formatted": formatted,
+                    }
+                )
+        return location_results
+
+    
+        
+
+
+    
+client = GeocodingClient(api_key=geoapify_api_key)
+results = client.search("Springfield")
+for result in results:
     print(
-        "Response JSON:", response_json.get("features")
-    )  # Print the entire JSON response for debugging
-except json.JSONDecodeError:
-    print("Error: Failed to decode JSON response")
-    sys.exit(1)
-
-
-if response_json.get("features") is not None and len(response_json["features"]) != 0:
-    for location in response_json["features"]:
-        name = location["properties"]["name"]
-        country = location["properties"]["country"]
-        longitude = location["properties"]["lon"]
-        latitude = location["properties"]["lat"]
-        print(
-            f"Name: {name}, Country: {country}, Longitude: {longitude}, Latitude: {latitude}"
-        )
-else:
-    print("Error: No destination found in the response")
+        f"Name: {result['name']}, Country: {result['country']}, State: {result['state']}, Longitude: {result['longitude']}, Latitude: {result['latitude']}, Result Type: {result['result_type']}, Formatted: {result['formatted']}"
+    )
