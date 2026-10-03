@@ -1,14 +1,10 @@
 from dataclasses import dataclass
 import json
-import os
+
 
 import requests
-from dotenv import load_dotenv
+
 from requests.exceptions import HTTPError, Timeout
-
-load_dotenv()
-
-geoapify_api_key = os.getenv("GEOAPIFY_API_KEY")
 
 
 class GeocodingClient:
@@ -77,5 +73,3 @@ class Destination:
     latitude: float
     result_type: str
     formatted: str
-
-
