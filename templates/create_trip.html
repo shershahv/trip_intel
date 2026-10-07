@@ -1,0 +1,294 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+    Create Trip - TripIntel
+{% endblock %}
+
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8 col-xl-7"> 
+
+            <!-- Page Header -->
+            <div class="text-center mb-4">
+
+                <h1 class="fw-bold mb-2">
+                    Plan Your Trip
+                </h1>
+
+                <p class="text-muted mb-0">
+                    Tell us where you're going and what you want to experience.
+                </p>
+
+            </div>
+
+
+            <!-- Trip Form Card -->
+            <div class="card border-0 shadow-sm">
+
+                <div class="card-body p-4 p-md-5">
+
+                    <form method="POST">
+
+
+                        <!-- =========================
+                             Trip Information
+                        ========================== -->
+
+                        <h5 class="fw-bold mb-3">
+                            Trip Information
+                        </h5>
+
+
+                        <!-- Trip Name -->
+                        <div class="mb-4">
+
+                            <label
+                                for="trip_name"
+                                class="form-label fw-semibold"
+                            >
+                                Trip Name
+                            </label>
+
+                            <input
+                                type="text"
+                                class="form-control"
+                                id="trip_name"
+                                name="trip_name"
+                                placeholder="e.g. Istanbul Adventure"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- Destination -->
+                        <div class="mb-4">
+
+                            <label
+                                for="destination"
+                                class="form-label fw-semibold"
+                            >
+                                Destination
+                            </label>
+
+                            <div class="input-group">
+
+                                <input
+                                    type="text"
+                                    class="form-control"
+                                    id="destination"
+                                    name="destination"
+                                    placeholder="e.g. Istanbul"
+                                    required
+                                >
+
+                             <!-- SEARCH BUTTON  -->
+                                <button
+                                    class="btn btn-outline-primary"
+                                    type="button"
+                                >
+                                    Search
+                                </button>
+
+                            </div>
+
+                            <div class="form-text">
+                                Enter a city or destination.
+                            </div>
+
+                        </div>
+
+
+                        <!-- =========================
+                             Trip Dates
+                        ========================== -->
+
+                        <h5 class="fw-bold mb-3 mt-4">
+                            Trip Dates
+                        </h5>
+
+
+                        <div class="row g-3"> 
+
+                            <!-- Start Date -->
+                            <div class="col-md-6">
+
+                                <label
+                                    for="start_date"
+                                    class="form-label fw-semibold"
+                                >
+                                    Start Date
+                                </label>
+
+                                <input
+                                    type="date"
+                                    class="form-control"
+                                    id="start_date"
+                                    name="start_date"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <!-- End Date -->
+                            <div class="col-md-6">
+
+                                <label
+                                    for="end_date"
+                                    class="form-label fw-semibold"
+                                >
+                                    End Date
+                                </label>
+
+                                <input
+                                    type="date"
+                                    class="form-control"
+                                    id="end_date"
+                                    name="end_date"
+                                    required
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        
+
+
+                        <!-- =========================
+                             Budget
+                        ========================== -->
+
+                        <h5 class="fw-bold mb-3 mt-4">
+                            Budget
+                        </h5>
+
+
+                        <div class="row g-3 mb-4">
+
+                            <!-- Budget -->
+                            <div class="col-md-8">
+
+                                <label
+                                    for="budget"
+                                    class="form-label fw-semibold"
+                                >
+                                    Estimated Budget
+                                </label>
+
+                                <input
+                                    type="number"
+                                    class="form-control"
+                                    id="budget"
+                                    name="budget"
+                                    min="0"
+                                    step="0.01"
+                                    placeholder="e.g. 1500"
+                                >
+
+                            </div>
+
+
+                            <!-- Currency -->
+                            <div class="col-md-4">
+
+                                <label
+                                    for="currency"
+                                    class="form-label fw-semibold"
+                                >
+                                    Currency
+                                </label>
+
+                                <select
+                                    class="form-select"
+                                    id="currency"
+                                    name="currency"
+                                >
+
+                                    <option value="USD">
+                                        USD
+                                    </option>
+
+                                    <option value="EUR">
+                                        EUR
+                                    </option>
+
+                                    <option value="GBP">
+                                        GBP
+                                    </option>
+
+                                    <option value="AFN">
+                                        AFN
+                                    </option>
+
+                                    <option value="TRY">
+                                        TRY
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+
+                        
+
+
+                        
+
+
+                        <!-- =========================
+                             Form Actions
+                        ========================== -->
+
+                        <div class="border-top pt-4 mt-4">
+
+                            <div class="d-flex justify-content-end gap-2">
+
+                                <!-- Temporary testing link -->
+                                <a
+                                    href="#"
+                                    class="btn btn-light px-4"
+                                >
+                                    Cancel
+                                </a>
+
+
+                                <!--
+                                Later this will submit the form
+                                to your Flask route.
+                                -->
+
+                                <button
+                                    type="submit"
+                                    class="btn btn-primary px-4"
+                                >
+                                    Create Trip
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

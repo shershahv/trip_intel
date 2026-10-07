@@ -1,6 +1,7 @@
 from models import Trips
 
 class TripService:
+    '''' This class is responsible for handling trip-related operations, including searching for destinations and creating trips. It interacts with the GeocodingClient to retrieve destination information.'''
     def __init__(self, geocoding_client):
         self.geocoding_client = geocoding_client
 
