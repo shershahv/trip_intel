@@ -1,4 +1,8 @@
-from models import Trips
+
+from datetime import date
+from typing import TYPE_CHECKING, Any
+from GeocodingClient import Destination
+from models import Trips, Users
 
 class TripService:
     '''' This class is responsible for handling trip-related operations, including searching for destinations and creating trips. It interacts with the GeocodingClient to retrieve destination information.'''
@@ -10,7 +14,7 @@ class TripService:
         return destination_results
         
 
-    def create_trip(self,trip_name, trip_destination, trip_start_date, trip_end_date, trip_budget, currency, user):
+    def create_trip(self,trip_name: str, trip_destination: Destination, trip_start_date: date, trip_end_date: date, trip_budget: float, currency: str, user : Users) ->  Trips:
         trip = Trips(
             trip_name=trip_name,
             trip_destination=trip_destination.name,

@@ -6,6 +6,16 @@ import requests
 
 from requests.exceptions import HTTPError, Timeout
 
+@dataclass
+class Destination:
+    place_id: str
+    name: str
+    country: str
+    state: str | None
+    longitude: float
+    latitude: float
+    result_type: str
+    formatted: str
 
 class GeocodingClient:
     def __init__(self, api_key, api_timeout=10):
@@ -37,12 +47,13 @@ class GeocodingClient:
 
         return self.parse_results(response_json)
 
-    def parse_results(self, response_json):
+    def parse_results(self, response_json) -> list[Destination]:
         location_results = []
         features = response_json.get("features", [])
         if features:
             for location in features:
                 properties = location.get("properties")
+                place_id = properties.get("place_id")
                 name = properties.get("name")
                 country = properties.get("country")
                 state = properties.get("state")
@@ -52,6 +63,7 @@ class GeocodingClient:
                 formatted = properties.get("formatted")
                 location_results.append(
                     Destination(
+                        place_id=place_id,
                         name=name,
                         country=country,
                         state=state,
@@ -64,12 +76,3 @@ class GeocodingClient:
         return location_results
 
 
-@dataclass
-class Destination:
-    name: str
-    country: str
-    state: str | None
-    longitude: float
-    latitude: float
-    result_type: str
-    formatted: str
