@@ -1,8 +1,7 @@
-
 {% extends "base.html" %}
 
 {% block title %}
-    Create Trip - TripIntel
+Create Trip - TripIntel
 {% endblock %}
 
 
@@ -12,7 +11,7 @@
 
     <div class="row justify-content-center">
 
-        <div class="col-lg-8 col-xl-7"> 
+        <div class="col-lg-8 col-xl-7">
 
             <!-- Page Header -->
             <div class="text-center mb-4">
@@ -48,21 +47,12 @@
                         <!-- Trip Name -->
                         <div class="mb-4">
 
-                            <label
-                                for="trip_name"
-                                class="form-label fw-semibold"
-                            >
+                            <label for="trip_name" class="form-label fw-semibold">
                                 Trip Name
                             </label>
 
-                            <input
-                                type="text"
-                                class="form-control"
-                                id="trip_name"
-                                name="trip_name"
-                                placeholder="e.g. Istanbul Adventure"
-                                required
-                            >
+                            <input type="text" class="form-control" id="trip_name" name="trip_name"
+                                placeholder="e.g. Istanbul Adventure" required value="{{ trip_name if trip_name is defined else '' }}">
 
                         </div>
 
@@ -70,225 +60,190 @@
                         <!-- Destination -->
                         <div class="mb-4">
 
-                            <label
-                                for="destination"
-                                class="form-label fw-semibold"
-                            >
+                            <label for="destination" class="form-label fw-semibold">
                                 Destination
                             </label>
 
                             <div class="input-group">
 
-                                <input
-                                    type="text"
-                                    class="form-control"
-                                    id="destination"
-                                    name="destination"
-                                    placeholder="e.g. Istanbul"
-                                    required
-                                >
+                                <input type="text" class="form-control" id="destination" name="destination"
+                                    placeholder="e.g. Istanbul" required value="{{ trip_destination_name if trip_destination_name is defined else '' }}">
 
-                             <!-- SEARCH BUTTON  -->
-                                <button
-                                    class="btn btn-outline-primary"
-                                    type="button"
-                                >
+                                <!-- SEARCH BUTTON  -->
+                                <button class="btn btn-outline-primary" type="submit" name="action" value="search">
                                     Search
                                 </button>
 
                             </div>
 
-                            <div class="form-text">
-                                Enter a city or destination.
+                            <div class="mb-4">
+                                <label class="form-label fw-semibold">
+                                    Select a destination from the search results below:
+                                </label>
+
+                                <div class="row g-2">
+                                    {% for destination in destinations %}
+
+                                    <div class="col-sm-6 col-md-4">
+                                        <div class="form-check border rounded p-3">
+                                            <input class="form-check-input" type="radio" name="place_id"
+                                                value="{{destination.place_id}}" id="destination">
+                                            <label class="form-check-label" for="destination">
+                                                {{ destination.name }} - {{ destination.country }} - {{
+                                                destination.state }}
+                                            </label>
+                                        </div>
+                                    </div>
+                                    {% endfor %}
+                                </div>
+
                             </div>
 
-                        </div>
-
-
-                        <!-- =========================
-                             Trip Dates
+                    
+    
+<!-- =========================
+Trip Dates
                         ========================== -->
-
+                        {% if destinations %}
+                            
                         <h5 class="fw-bold mb-3 mt-4">
                             Trip Dates
-                        </h5>
+                            </h5>
 
 
-                        <div class="row g-3"> 
+                            <div class="row g-3">
 
-                            <!-- Start Date -->
-                            <div class="col-md-6">
+                                <!-- Start Date -->
+                                <div class="col-md-6">
 
-                                <label
-                                    for="start_date"
-                                    class="form-label fw-semibold"
-                                >
-                                    Start Date
-                                </label>
+                                    <label for="start_date" class="form-label fw-semibold">
+                                        Start Date
+                                    </label>
 
-                                <input
-                                    type="date"
-                                    class="form-control"
-                                    id="start_date"
-                                    name="start_date"
-                                    required
-                                >
+                                    <input type="date" class="form-control" id="start_date" name="start_date" required value="{{ trip_start_date if trip_start_date is defined else '' }}">
 
-                            </div>
+                                </div>
 
 
-                            <!-- End Date -->
-                            <div class="col-md-6">
+                                <!-- End Date -->
+                                <div class="col-md-6">
 
-                                <label
-                                    for="end_date"
-                                    class="form-label fw-semibold"
-                                >
-                                    End Date
-                                </label>
+                                    <label for="end_date" class="form-label fw-semibold">
+                                        End Date
+                                    </label>
 
-                                <input
-                                    type="date"
-                                    class="form-control"
-                                    id="end_date"
-                                    name="end_date"
-                                    required
-                                >
+                                    <input type="date" class="form-control" id="end_date" name="end_date" required value="{{ trip_end_date if trip_end_date is defined else '' }}">
+
+                                </div>
 
                             </div>
-
-                        </div>
-
-
-                        
+                            
+                            
 
 
-                        <!-- =========================
+
+                            <!-- =========================
                              Budget
                         ========================== -->
 
-                        <h5 class="fw-bold mb-3 mt-4">
-                            Budget
-                        </h5>
+                            <h5 class="fw-bold mb-3 mt-4">
+                                Budget
+                            </h5>
 
 
-                        <div class="row g-3 mb-4">
+                            <div class="row g-3 mb-4">
 
-                            <!-- Budget -->
-                            <div class="col-md-8">
+                                <!-- Budget -->
+                                <div class="col-md-8">
+                                    
+                                    <label for="budget" class="form-label fw-semibold">
+                                        Estimated Budget
+                                    </label>
 
-                                <label
-                                    for="budget"
-                                    class="form-label fw-semibold"
-                                >
-                                    Estimated Budget
-                                </label>
+                                    <input type="number" class="form-control" id="budget" name="budget" min="0"
+                                    step="0.01" placeholder="e.g. 1500" value="{{ trip_budget if trip_budget is defined else '' }}">
 
-                                <input
-                                    type="number"
-                                    class="form-control"
-                                    id="budget"
-                                    name="budget"
-                                    min="0"
-                                    step="0.01"
-                                    placeholder="e.g. 1500"
-                                >
-
-                            </div>
+                                </div>
 
 
-                            <!-- Currency -->
-                            <div class="col-md-4">
+                                <!-- Currency -->
+                                <div class="col-md-4">
+                                    
+                                    <label for="currency" class="form-label fw-semibold">
+                                        Currency
+                                    </label>
 
-                                <label
-                                    for="currency"
-                                    class="form-label fw-semibold"
-                                >
-                                    Currency
-                                </label>
+                                    <select class="form-select" id="currency" name="currency" value="{{ currency if currency is defined else '' }}">
 
-                                <select
-                                    class="form-select"
-                                    id="currency"
-                                    name="currency"
-                                >
+                                        <option value="USD">
+                                            USD
+                                        </option>
 
-                                    <option value="USD">
-                                        USD
-                                    </option>
+                                        <option value="EUR">
+                                            EUR
+                                        </option>
+                                        
+                                        <option value="GBP">
+                                            GBP
+                                        </option>
 
-                                    <option value="EUR">
-                                        EUR
-                                    </option>
+                                        <option value="AFN">
+                                            AFN
+                                        </option>
 
-                                    <option value="GBP">
-                                        GBP
-                                    </option>
+                                        <option value="TRY">
+                                            TRY
+                                        </option>
 
-                                    <option value="AFN">
-                                        AFN
-                                    </option>
-
-                                    <option value="TRY">
-                                        TRY
-                                    </option>
-
-                                </select>
+                                    </select>
+                                    
+                                </div>
 
                             </div>
 
-                        </div>
 
 
-                        
+                            
+                            
 
 
-                        
 
-
-                        <!-- =========================
+                            <!-- =========================
                              Form Actions
                         ========================== -->
 
-                        <div class="border-top pt-4 mt-4">
+                            <div class="border-top pt-4 mt-4">
 
-                            <div class="d-flex justify-content-end gap-2">
+                                <div class="d-flex justify-content-end gap-2">
 
-                                <!-- Temporary testing link -->
-                                <a
-                                    href="#"
-                                    class="btn btn-light px-4"
-                                >
-                                    Cancel
-                                </a>
+                                    <!-- Temporary testing link -->
+                                    <a href="#" class="btn btn-light px-4">
+                                        Cancel
+                                    </a>
 
 
-                                <!--
-                                Later this will submit the form
-                                to your Flask route.
-                                -->
+                                  
+                                    
+                                    <button type="submit" name="action" value="create" class="btn btn-primary px-4">
+                                        Create Trip
+                                    </button>
 
-                                <button
-                                    type="submit"
-                                    class="btn btn-primary px-4"
-                                >
-                                    Create Trip
-                                </button>
+                                </div>
 
                             </div>
-
-                        </div>
-
-                    </form>
-
+                            
+                            
+                            {% endif %}
+                        </form>
+                        
+                    </div>
+                    
                 </div>
-
+                
             </div>
-
+            
         </div>
-
+        
     </div>
-
-</div>
 
 {% endblock %}

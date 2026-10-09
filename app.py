@@ -3,13 +3,14 @@ from datetime import date
 from dataclasses import asdict
 
 from dotenv import load_dotenv
-from flask import Flask, render_template, request, session
-
+from flask import Flask, abort, flash, redirect, render_template, request, session, url_for
+from sqlalchemy import select
+from werkzeug.security import generate_password_hash, check_password_hash
 from GeocodingClient import GeocodingClient, Destination
 from TripService import TripService
 from models import db, Trips, Users
 
-
+from flask_login import LoginManager, login_user, logout_user, login_required, current_user
 load_dotenv()
 
 geoapify_api_key = os.getenv("GEOAPIFY_API_KEY")
@@ -17,13 +18,21 @@ geoapify_api_key = os.getenv("GEOAPIFY_API_KEY")
 geocoding_client = GeocodingClient(api_key=geoapify_api_key)
 
 
-app = Flask("TripIntel", template_folder="./templates")
+app = Flask("TripIntel", template_folder="./templates", static_folder="./static")
 app.config["SECRET_KEY"] = os.getenv("FLASK_SECRET_KEY")
 app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///tripintel.db"
 db.init_app(app)
 
+login_manager = LoginManager()
+login_manager.init_app(app)
+login_manager.login_view = "login"
+
+@login_manager.user_loader
+def load_user(user_id):
+    return db.session.execute(db.select(Users).filter(Users.id == int(user_id))).scalar_one_or_none()
 
 @app.route("/create_trip", methods=["GET", "POST"])
+@login_required
 def create_trip():
 
     trip_service = TripService(geocoding_client=geocoding_client)
@@ -32,9 +41,7 @@ def create_trip():
         action = request.form.get("action")
         trip_name = request.form.get("trip_name")
         trip_destination_name = request.form.get("destination")
-        trip_start_date = date.fromisoformat(request.form.get("start_date"))
-        trip_end_date = date.fromisoformat(request.form.get("end_date"))
-        trip_budget = float(request.form.get("budget"))
+
         currency = request.form.get("currency")
         if action == "search":
             # Search for the destination
@@ -45,13 +52,13 @@ def create_trip():
                 destinations=trip_destinations,
                 trip_name=trip_name,
                 trip_destination_name=trip_destination_name,
-                trip_start_date=trip_start_date,
-                trip_end_date=trip_end_date,
-                trip_budget=trip_budget,
-                currency=currency,
+                
             )
 
         elif action == "create":
+            trip_start_date = date.fromisoformat(request.form.get("start_date"))
+            trip_end_date = date.fromisoformat(request.form.get("end_date"))
+            trip_budget = float(request.form.get("budget"))
             place_id = request.form.get("place_id")
             print(f"Selected place_id: {place_id}")
             selected_destination =  next((dest for dest in session.get("destinations", []) if dest["place_id"] == place_id), None)
@@ -75,18 +82,92 @@ def create_trip():
                 trip_end_date=trip_end_date,
                 trip_budget=trip_budget,
                 currency=currency,
-                user=db.session.execute(db.select(Users).filter(Users.id == 1)).scalar_one_or_none()
+                user=current_user
             )
 
             db.session.add(trip)
             db.session.commit()
-            print(trip.id)
+            print(current_user.id)
+            print(trip.user_id)
 
             print(f"Trip created: {trip.trip_name}, Destination: {trip.trip_destination}, Start Date: {trip.start_date}, End Date: {trip.end_date}, Budget: {trip.budget}, Currency: {trip.currency}")
 
     return render_template("create_trip.html")
 
 
+
+@app.route("/dashboard")
+@login_required
+def dashboard():
+    trips = current_user.trips
+        
+    return render_template("index.html", trips=trips)
+
+
+@app.route("/trips/<int:trip_id>")
+@login_required
+def view_trip(trip_id):
+    # Retrieve the requested trip securely
+    # Render a template with that trip
+    query = select(Trips).where(Trips.user_id == current_user.id).where(Trips.id == trip_id)
+    result = db.session.execute(query).scalar_one_or_none()
+    if result:
+        return render_template("view_trip.html", trip=result)
+
+    abort(404)
+
+
+@app.errorhandler(404)
+def page_not_found(error):
+    return "page does not exists 404!", 404
+
+
+@app.route("/login", methods=["GET", "POST"])
+def login():
+    if request.method == "POST":
+        email = request.form.get("email")
+        password = request.form.get("password")
+        user = db.session.execute(db.select(Users).filter(Users.email == email)).scalar_one_or_none()
+        if user and check_password_hash(user.password_hash, password):
+            login_user(user)
+            flash("Logged in successfully!", "success")
+            return redirect(url_for("create_trip"))
+        else:
+            flash("Invalid email or password. Please try again.", "danger")
+            return render_template("login.html")
+    return render_template("login.html")
+
+
+@app.route("/logout")
+@login_required
+def logout():
+    logout_user()
+    flash("You have been logged out.", "success")
+    return redirect(url_for("login"))
+
+@app.route("/signup", methods=["GET", "POST"])
+def signup():
+    if request.method == "POST":
+        username = request.form.get("username")
+        email = request.form.get("email")
+        password = request.form.get("password")
+        confirm_password = request.form.get("confirm_password")
+        if password != confirm_password:
+            flash("Passwords do not match. Please try again.", "warning")
+            return render_template("signup.html")
+        user = db.session.execute(db.select(Users).filter(Users.email == email)).scalar_one_or_none()
+        if not user:
+            hashed_password = generate_password_hash(password)
+            new_user = Users(username=username, email=email, password_hash=hashed_password)
+            db.session.add(new_user)
+            db.session.commit()
+            login_user(new_user)
+            flash("Account created successfully! You are now logged in.", "success")
+            return redirect(url_for("dashboard"))
+        else:
+            flash("Email already exists. Please log in.", "danger")
+            return render_template("signup.html")
+    return render_template("signup.html")
 
 if __name__ == "__main__":
     app.run("127.0.0.1", port=8080, debug=True)

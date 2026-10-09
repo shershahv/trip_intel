@@ -1,0 +1,828 @@
+/* =========================
+   General
+========================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    color: #17365d;
+
+    background: #f4f8fc;
+}
+
+
+/* =========================
+   Header
+========================= */
+
+.top-header {
+    height: 76px;
+
+    background: #ffffff;
+
+    display: flex;
+    align-items: center;
+
+    position: relative;
+    z-index: 10;
+}
+
+
+/* Logo */
+
+.brand {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    text-decoration: none;
+
+    color: #17365d;
+
+    font-size: 27px;
+    font-weight: 700;
+}
+
+.brand > span > span {
+    color: #147cf5;
+}
+
+
+.brand-icon {
+    width: 44px;
+    height: 44px;
+
+    border: 4px solid #147cf5;
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #147cf5;
+
+    font-size: 25px;
+}
+
+
+/* Navigation */
+
+.main-nav {
+    margin-left: 60px;
+
+    gap: 45px;
+}
+
+.main-nav a {
+    color: #17365d;
+
+    text-decoration: none;
+
+    font-size: 15px;
+}
+
+.main-nav a:hover {
+    color: #147cf5;
+}
+
+
+/* Login */
+
+.login-link {
+    display: flex;
+    align-items: center;
+
+    gap: 18px;
+
+    color: #3e5778;
+
+    font-size: 14px;
+}
+
+.login-link a {
+    text-decoration: none;
+}
+
+
+.login-button-small {
+    padding: 9px 19px;
+
+    border: 1px solid #147cf5;
+
+    border-radius: 6px;
+
+    color: #147cf5;
+
+    font-weight: 500;
+
+    transition: all 0.2s;
+}
+
+.login-button-small:hover {
+    background: #147cf5;
+    color: white;
+}
+
+
+/* =========================
+   Main Layout
+========================= */
+
+.signup-page {
+    min-height: calc(100vh - 76px);
+
+    display: grid;
+
+    grid-template-columns: 51.2% 48.8%;
+}
+
+
+/* =========================
+   Hero
+========================= */
+
+.hero-section {
+    position: relative;
+
+    min-height: calc(100vh - 76px);
+
+    background-image: url("/static/images/travel-bg.jpg");
+
+    background-size: cover;
+
+    background-position: center;
+
+    color: white;
+
+    overflow: hidden;
+}
+
+
+.hero-overlay {
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0, 105, 185, 0.76),
+            rgba(0, 120, 210, 0.30)
+        );
+}
+
+
+.hero-content {
+    position: relative;
+
+    z-index: 2;
+
+    max-width: 650px;
+
+    padding: 70px 50px 40px 15%;
+}
+
+
+/* Hero Logo */
+
+.hero-brand {
+    display: flex;
+
+    align-items: center;
+
+    gap: 16px;
+
+    margin-bottom: 40px;
+
+    font-size: 40px;
+
+    font-weight: 700;
+}
+
+
+.hero-brand-icon {
+    width: 62px;
+    height: 62px;
+
+    border: 4px solid white;
+
+    border-radius: 50%;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-size: 35px;
+}
+
+
+/* Heading */
+
+.hero-content h1 {
+    margin: 0 0 20px;
+
+    font-size: 50px;
+
+    line-height: 1.1;
+
+    font-weight: 700;
+}
+
+
+/* Description */
+
+.hero-description {
+    max-width: 540px;
+
+    margin-bottom: 45px;
+
+    font-size: 19px;
+
+    line-height: 1.5;
+}
+
+
+/* =========================
+   Features
+========================= */
+
+.features {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 22px;
+}
+
+
+.feature {
+    display: flex;
+
+    align-items: center;
+
+    gap: 18px;
+}
+
+
+.feature-icon {
+    flex-shrink: 0;
+
+    width: 57px;
+    height: 57px;
+
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.20);
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-size: 27px;
+
+    backdrop-filter: blur(5px);
+}
+
+
+.feature h5 {
+    margin: 0 0 4px;
+
+    font-size: 16px;
+
+    font-weight: 700;
+}
+
+
+.feature p {
+    margin: 0;
+
+    font-size: 13px;
+}
+
+
+/* =========================
+   Form Section
+========================= */
+
+.form-section {
+    min-height: calc(100vh - 76px);
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 40px 35px;
+
+    background: #f4f8fc;
+}
+
+
+/* =========================
+   Signup Card
+========================= */
+
+.signup-card {
+    width: 100%;
+
+    max-width: 615px;
+
+    background: white;
+
+    border-radius: 14px;
+
+    padding: 34px 34px 30px;
+
+    box-shadow:
+        0 10px 40px rgba(26, 71, 110, 0.08);
+}
+
+
+/* =========================
+   Card Header
+========================= */
+
+.signup-header {
+    margin-bottom: 25px;
+}
+
+
+.signup-title {
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 18px;
+}
+
+
+.signup-title > i {
+    margin-top: 3px;
+
+    font-size: 32px;
+
+    color: #147cf5;
+}
+
+
+.signup-title h2 {
+    margin: 0 0 5px;
+
+    font-size: 31px;
+
+    font-weight: 700;
+
+    color: #102f58;
+}
+
+
+.signup-title p {
+    margin: 0;
+
+    color: #6c84a5;
+
+    font-size: 16px;
+}
+
+
+/* =========================
+   Form
+========================= */
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+
+.form-group label {
+    display: block;
+
+    margin-bottom: 7px;
+
+    font-size: 14px;
+
+    color: #17365d;
+
+    font-weight: 500;
+}
+
+
+.form-group label span {
+    color: #7c91aa;
+
+    font-weight: 400;
+}
+
+
+/* Input wrapper */
+
+.input-wrapper {
+    position: relative;
+}
+
+
+.input-wrapper > i {
+    position: absolute;
+
+    left: 17px;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    color: #55779e;
+
+    font-size: 18px;
+
+    pointer-events: none;
+}
+
+
+.input-wrapper input {
+    width: 100%;
+
+    height: 45px;
+
+    border: 1px solid #cbdbea;
+
+    border-radius: 6px;
+
+    padding: 0 45px;
+
+    font-size: 14px;
+
+    color: #17365d;
+
+    outline: none;
+
+    transition:
+        border-color 0.2s,
+        box-shadow 0.2s;
+}
+
+
+.input-wrapper input::placeholder {
+    color: #94afd0;
+}
+
+
+.input-wrapper input:focus {
+    border-color: #147cf5;
+
+    box-shadow:
+        0 0 0 3px rgba(20, 124, 245, 0.10);
+}
+
+
+/* Password toggle */
+
+.password-toggle {
+    position: absolute;
+
+    right: 13px;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    border: 0;
+
+    background: transparent;
+
+    color: #55779e;
+
+    font-size: 17px;
+
+    cursor: pointer;
+}
+
+
+/* =========================
+   Terms
+========================= */
+
+.terms {
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 10px;
+
+    margin: 7px 0 20px;
+
+    font-size: 13px;
+
+    color: #304e72;
+}
+
+
+.terms input {
+    width: 17px;
+    height: 17px;
+
+    margin-top: 1px;
+
+    flex-shrink: 0;
+
+    accent-color: #147cf5;
+
+    cursor: pointer;
+}
+
+
+.terms label {
+    line-height: 1.5;
+}
+
+
+.terms a {
+    color: #006fe6;
+
+    text-decoration: underline;
+}
+
+
+/* =========================
+   Create Account Button
+========================= */
+
+.create-account-button {
+    width: 100%;
+
+    height: 48px;
+
+    border: 0;
+
+    border-radius: 6px;
+
+    background: #147cf5;
+
+    color: white;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 14px;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: background 0.2s;
+}
+
+
+.create-account-button:hover {
+    background: #086de0;
+}
+
+
+/* =========================
+   Divider
+========================= */
+
+.divider {
+    display: flex;
+
+    align-items: center;
+
+    gap: 16px;
+
+    margin: 21px 0 17px;
+}
+
+
+.divider span {
+    height: 1px;
+
+    background: #d7e1eb;
+
+    flex: 1;
+}
+
+
+.divider p {
+    margin: 0;
+
+    color: #7187a4;
+
+    font-size: 12px;
+}
+
+
+/* =========================
+   Social Buttons
+========================= */
+
+.social-buttons {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 13px;
+}
+
+
+.social-button {
+    height: 43px;
+
+    background: white;
+
+    border: 1px solid #cbdbea;
+
+    border-radius: 6px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    color: #17365d;
+
+    font-size: 13px;
+
+    cursor: pointer;
+
+    transition: background 0.2s;
+}
+
+
+.social-button:hover {
+    background: #f7faff;
+}
+
+
+.social-button i {
+    font-size: 17px;
+}
+
+
+.google-icon {
+    font-size: 18px;
+
+    font-weight: 700;
+
+    color: #4285f4;
+}
+
+
+/* =========================
+   Already Account
+========================= */
+
+.already-account {
+    text-align: center;
+
+    margin-top: 21px;
+
+    font-size: 13px;
+
+    color: #6c84a5;
+}
+
+
+.already-account a {
+    margin-left: 4px;
+
+    color: #087af5;
+
+    font-weight: 500;
+
+    text-decoration: none;
+}
+
+
+.already-account a:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================
+   Responsive
+========================= */
+
+@media (max-width: 1100px) {
+
+    .hero-content {
+        padding-left: 8%;
+    }
+
+    .hero-content h1 {
+        font-size: 42px;
+    }
+
+    .signup-card {
+        padding: 30px;
+    }
+
+}
+
+
+@media (max-width: 991px) {
+
+    .signup-page {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-section {
+        display: none;
+    }
+
+    .form-section {
+        min-height: calc(100vh - 76px);
+
+        padding: 40px 20px;
+    }
+
+    .signup-card {
+        max-width: 600px;
+    }
+
+}
+
+
+@media (max-width: 767px) {
+
+    .main-nav {
+        display: none !important;
+    }
+
+}
+
+
+@media (max-width: 576px) {
+
+    .top-header {
+        height: 68px;
+    }
+
+    .brand {
+        font-size: 23px;
+    }
+
+    .brand-icon {
+        width: 38px;
+        height: 38px;
+
+        font-size: 21px;
+
+        border-width: 3px;
+    }
+
+    .login-link {
+        font-size: 12px;
+
+        gap: 8px;
+    }
+
+    .login-button-small {
+        padding: 7px 13px;
+    }
+
+    .form-section {
+        padding: 25px 12px;
+    }
+
+    .signup-card {
+        padding: 25px 20px;
+
+        border-radius: 10px;
+    }
+
+    .signup-title {
+        gap: 12px;
+    }
+
+    .signup-title > i {
+        font-size: 27px;
+    }
+
+    .signup-title h2 {
+        font-size: 25px;
+    }
+
+    .signup-title p {
+        font-size: 14px;
+    }
+
+    .social-buttons {
+        grid-template-columns: 1fr;
+    }
+
+}

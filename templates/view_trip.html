@@ -1,0 +1,351 @@
+
+{% extends 'base.html' %}
+
+{% block title %}
+    {{ trip.trip_name }} - TripIntel
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <!-- Back Navigation -->
+    <div class="mb-4">
+        <a href="#" class="text-decoration-none text-muted">
+            <i class="bi bi-arrow-left me-2"></i>
+            Back to My Trips
+        </a>
+    </div>
+
+
+    <!-- Trip Header -->
+    <div class="card border-0 shadow-sm rounded-4 mb-5">
+        <div class="card-body p-4 p-lg-5">
+
+            <div class="d-flex flex-column flex-md-row
+                        justify-content-between align-items-md-start gap-4">
+
+                <div>
+                    <span class="badge text-bg-primary rounded-pill px-3 py-2 mb-3">
+                        My Trip
+                    </span>
+
+                    <h1 class="fw-bold mb-3">
+                        {{ trip.trip_name }}
+                    </h1>
+
+                    <p class="text-muted fs-5 mb-0">
+                        <i class="bi bi-geo-alt-fill text-primary me-2"></i>
+                        {{ trip.trip_destination }}, {{ trip.country }}
+                    </p>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <a href="#" class="btn btn-outline-primary px-4">
+                        <i class="bi bi-pencil me-2"></i>
+                        Edit Trip
+                    </a>
+
+                    <a href="#" class="btn btn-outline-secondary px-3">
+                        <i class="bi bi-three-dots"></i>
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- Trip Overview -->
+    <div class="mb-4">
+        <h3 class="fw-bold mb-1">Trip Overview</h3>
+        <p class="text-muted">
+            All the essential details for your upcoming adventure.
+        </p>
+    </div>
+
+    <div class="row g-4 mb-5">
+
+        <!-- Destination -->
+        <div class="col-12 col-md-6 col-xl-3">
+            <div class="card h-100 border-0 shadow-sm rounded-4">
+                <div class="card-body p-4">
+
+                    <div class="rounded-3 bg-primary-subtle
+                                text-primary d-inline-flex p-3 mb-3">
+                        <i class="bi bi-geo-alt fs-4"></i>
+                    </div>
+
+                    <p class="text-muted mb-2">Destination</p>
+
+                    <h5 class="fw-bold mb-1">
+                        {{ trip.trip_destination }}
+                    </h5>
+
+                    <p class="text-muted small mb-0">
+                        {{ trip.country }}
+                    </p>
+
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Start Date -->
+        <div class="col-12 col-md-6 col-xl-3">
+            <div class="card h-100 border-0 shadow-sm rounded-4">
+                <div class="card-body p-4">
+
+                    <div class="rounded-3 bg-success-subtle
+                                text-success d-inline-flex p-3 mb-3">
+                        <i class="bi bi-calendar-event fs-4"></i>
+                    </div>
+
+                    <p class="text-muted mb-2">Start Date</p>
+
+                    <h5 class="fw-bold mb-1">
+                        {{ trip.start_date }}
+                    </h5>
+
+                    <p class="text-muted small mb-0">
+                        Departure
+                    </p>
+
+                </div>
+            </div>
+        </div>
+
+
+        <!-- End Date -->
+        <div class="col-12 col-md-6 col-xl-3">
+            <div class="card h-100 border-0 shadow-sm rounded-4">
+                <div class="card-body p-4">
+
+                    <div class="rounded-3 bg-warning-subtle
+                                text-warning d-inline-flex p-3 mb-3">
+                        <i class="bi bi-calendar-check fs-4"></i>
+                    </div>
+
+                    <p class="text-muted mb-2">End Date</p>
+
+                    <h5 class="fw-bold mb-1">
+                        {{ trip.end_date }}
+                    </h5>
+
+                    <p class="text-muted small mb-0">
+                        Return
+                    </p>
+
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Budget -->
+        <div class="col-12 col-md-6 col-xl-3">
+            <div class="card h-100 border-0 shadow-sm rounded-4">
+                <div class="card-body p-4">
+
+                    <div class="rounded-3 bg-info-subtle
+                                text-info d-inline-flex p-3 mb-3">
+                        <i class="bi bi-wallet2 fs-4"></i>
+                    </div>
+
+                    <p class="text-muted mb-2">Total Budget</p>
+
+                    <h5 class="fw-bold mb-1">
+                        {{ trip.budget }} {{ trip.currency }}
+                    </h5>
+
+                    <p class="text-muted small mb-0">
+                        Planned spending
+                    </p>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- Dates and Planning -->
+    <div class="row g-4 mb-5">
+
+        <!-- Trip Information -->
+        <div class="col-12 col-lg-7">
+
+            <div class="card h-100 border-0 shadow-sm rounded-4">
+
+                <div class="card-body p-4 p-lg-5">
+
+                    <h4 class="fw-bold mb-4">
+                        <i class="bi bi-info-circle text-primary me-2"></i>
+                        Trip Information
+                    </h4>
+
+                    <div class="row g-4">
+
+                        <div class="col-sm-6">
+                            <p class="text-muted small mb-1">
+                                Trip Name
+                            </p>
+                            <p class="fw-semibold mb-0">
+                                {{ trip.trip_name }}
+                            </p>
+                        </div>
+
+                        <div class="col-sm-6">
+                            <p class="text-muted small mb-1">
+                                Country
+                            </p>
+                            <p class="fw-semibold mb-0">
+                                {{ trip.country }}
+                            </p>
+                        </div>
+
+                        <div class="col-sm-6">
+                            <p class="text-muted small mb-1">
+                                Start Date
+                            </p>
+                            <p class="fw-semibold mb-0">
+                                {{ trip.start_date }}
+                            </p>
+                        </div>
+
+                        <div class="col-sm-6">
+                            <p class="text-muted small mb-1">
+                                End Date
+                            </p>
+                            <p class="fw-semibold mb-0">
+                                {{ trip.end_date }}
+                            </p>
+                        </div>
+
+                        <div class="col-sm-6">
+                            <p class="text-muted small mb-1">
+                                Budget
+                            </p>
+                            <p class="fw-semibold mb-0">
+                                {{ trip.budget }} {{ trip.currency }}
+                            </p>
+                        </div>
+
+                        <div class="col-sm-6">
+                            <p class="text-muted small mb-1">
+                                Duration
+                            </p>
+                            <p class="fw-semibold mb-0">
+                                {{ trip.duration }} days
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- Next Steps -->
+        <div class="col-12 col-lg-5">
+
+            <div class="card h-100 border-0 shadow-sm rounded-4">
+
+                <div class="card-body p-4 p-lg-5">
+
+                    <h4 class="fw-bold mb-3">
+                        <i class="bi bi-compass text-primary me-2"></i>
+                        Plan Your Adventure
+                    </h4>
+
+                    <p class="text-muted mb-4">
+                        Your destination is set. Next, explore places,
+                        activities, and recommendations for your trip.
+                    </p>
+
+                    <div class="d-flex align-items-start gap-3 mb-4">
+
+                        <div class="rounded-circle bg-primary-subtle
+                                    text-primary p-3">
+                            <i class="bi bi-map fs-5"></i>
+                        </div>
+
+                        <div>
+                            <h6 class="fw-bold mb-1">
+                                Explore your destination
+                            </h6>
+                            <p class="text-muted small mb-0">
+                                Discover attractions and places to visit.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="d-flex align-items-start gap-3 mb-4">
+
+                        <div class="rounded-circle bg-success-subtle
+                                    text-success p-3">
+                            <i class="bi bi-calendar2-week fs-5"></i>
+                        </div>
+
+                        <div>
+                            <h6 class="fw-bold mb-1">
+                                Build your itinerary
+                            </h6>
+                            <p class="text-muted small mb-0">
+                                Organize activities across your travel dates.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="d-flex align-items-start gap-3">
+
+                        <div class="rounded-circle bg-warning-subtle
+                                    text-warning p-3">
+                            <i class="bi bi-lightbulb fs-5"></i>
+                        </div>
+
+                        <div>
+                            <h6 class="fw-bold mb-1">
+                                Get recommendations
+                            </h6>
+                            <p class="text-muted small mb-0">
+                                Find ideas that match your interests.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Future Sections -->
+    <div class="card border-0 shadow-sm rounded-4 mb-4">
+
+        <div class="card-body p-4 p-lg-5">
+
+            <h4 class="fw-bold mb-2">
+                <i class="bi bi-map text-primary me-2"></i>
+                Itinerary
+            </h4>
+
+            <p class="text-muted mb-0">
+                Your daily activities and travel schedule will appear here
+                when itinerary planning is implemented.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

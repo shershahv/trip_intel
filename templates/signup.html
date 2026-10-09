@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sign Up - TripIntel</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- TripIntel Signup CSS -->
+    <link rel="stylesheet" href="{{url_for('static', filename='css/signup.css')}}">
+</head>
+
+
+<body>
+    {% with messages = get_flashed_messages(with_categories=True) %}
+        {% if messages %}
+
+            {% for category,message in messages %}
+            <div class="alert alert-{{category}} alert-dismissible fade show" role="alert">
+                <strong>!! - </strong>{{message}}
+                <!-- Bootstrap 5 uses data-bs-dismiss -->
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <!-- =========================
+         Header
+    ========================== -->
+
+    <header class="top-header">
+
+        <div class="container-fluid px-4 px-lg-5">
+
+            <div class="d-flex justify-content-between align-items-center">
+
+                <!-- Logo -->
+                <a href="#" class="brand">
+
+                    <div class="brand-icon">
+                        <i class="bi bi-compass"></i>
+                    </div>
+
+                    <span>
+                        Trip<span>Intel</span>
+                    </span>
+
+                </a>
+
+
+
+
+
+                <!-- Login -->
+                <div class="login-link">
+
+                    <span class="d-none d-sm-inline">
+                        Already have an account?
+                    </span>
+
+                    <a href="{{url_for('login')}}" class="login-button-small">
+                        Login
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================
+         Main Page
+    ========================== -->
+
+    <main class="signup-page">
+
+        <!-- =========================
+             Left Hero
+        ========================== -->
+
+        <section class="hero-section">
+
+            <div class="hero-overlay"></div>
+
+            <div class="hero-content">
+
+                <!-- Hero Logo -->
+
+                <div class="hero-brand">
+
+                    <div class="hero-brand-icon">
+                        <i class="bi bi-compass"></i>
+                    </div>
+
+                    <span>
+                        TripIntel
+                    </span>
+
+                </div>
+
+
+                <!-- Heading -->
+
+                <h1>
+                    Plan Smarter.<br>
+                    Explore Further.
+                </h1>
+
+
+                <!-- Description -->
+
+                <p class="hero-description">
+                    Discover amazing destinations, get personalized
+                    trip recommendations, and turn your travel ideas
+                    into unforgettable experiences.
+                </p>
+
+
+                <!-- Features -->
+
+                <div class="features">
+
+
+                    <!-- Feature 1 -->
+
+                    <div class="feature">
+
+                        <div class="feature-icon">
+                            <i class="bi bi-compass"></i>
+                        </div>
+
+                        <div>
+                            <h5>
+                                Find your next destination
+                            </h5>
+
+                            <p>
+                                Explore places based on your interests
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <!-- Feature 2 -->
+
+                    <div class="feature">
+
+                        <div class="feature-icon">
+                            <i class="bi bi-map"></i>
+                        </div>
+
+                        <div>
+                            <h5>
+                                Plan with ease
+                            </h5>
+
+                            <p>
+                                Organize your trips and budget
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <!-- Feature 3 -->
+
+                    <div class="feature">
+
+                        <div class="feature-icon">
+                            <i class="bi bi-lightbulb"></i>
+                        </div>
+
+                        <div>
+                            <h5>
+                                Get smart recommendations
+                            </h5>
+
+                            <p>
+                                See the best time, activities and more
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <!-- Feature 4 -->
+
+                    <div class="feature">
+
+                        <div class="feature-icon">
+                            <i class="bi bi-heart"></i>
+                        </div>
+
+                        <div>
+                            <h5>
+                                Save your adventures
+                            </h5>
+
+                            <p>
+                                Keep all your trips in one place
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             Signup Section
+        ========================== -->
+
+        <section class="form-section">
+
+            <div class="signup-card">
+
+
+                <!-- Card Header -->
+
+                <div class="signup-header">
+
+                    <div class="signup-title">
+
+                        <i class="bi bi-person"></i>
+
+                        <div>
+
+                            <h2>
+                                Create Your Account
+                            </h2>
+
+                            <p>
+                                Join TripIntel and start planning your next adventure.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =========================
+                     Signup Form
+                ========================== -->
+
+                <form method="POST">
+
+
+                    <!-- Full Name -->
+
+                    <div class="form-group">
+
+                        <label for="username">
+                            Username
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="bi bi-person"></i>
+
+                            <input type="text" id="username" name="username" placeholder="Enter your username" required>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Email -->
+
+                    <div class="form-group">
+
+                        <label for="email">
+                            Email Address
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="bi bi-envelope"></i>
+
+                            <input type="email" id="email" name="email" placeholder="you@example.com" required>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Password -->
+
+                    <div class="form-group">
+
+                        <label for="password">
+                            Password
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="bi bi-lock"></i>
+
+                            <input type="password" id="password" name="password" placeholder="Create a password"
+                                required>
+
+                            <button type="button" class="password-toggle"
+                                onclick="togglePassword('password', 'password-icon')">
+                                <i id="password-icon" class="bi bi-eye"></i>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Confirm Password -->
+
+                    <div class="form-group">
+
+                        <label for="confirm_password">
+                            Confirm Password
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="bi bi-lock"></i>
+
+                            <input type="password" id="confirm_password" name="confirm_password"
+                                placeholder="Confirm your password" required>
+
+                            <button type="button" class="password-toggle"
+                                onclick="togglePassword('confirm_password', 'confirm-icon')">
+                                <i id="confirm-icon" class="bi bi-eye"></i>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    
+
+                   
+
+
+                    <!-- Terms -->
+
+                    <div class="terms">
+
+                        <input type="checkbox" id="terms" name="terms" required>
+
+                        <label for="terms">
+                            I agree to the
+                            <a href="#">Terms of Service</a>
+                            and
+                            <a href="#">Privacy Policy</a>
+                        </label>
+
+                    </div>
+
+
+                    <!-- Create Account -->
+
+                    <button type="submit" class="create-account-button">
+
+                        <span>
+                            Create Account
+                        </span>
+
+                        <i class="bi bi-arrow-right"></i>
+
+                    </button>
+
+
+                    <!-- Divider -->
+
+                    <div class="divider">
+
+                        <span></span>
+
+                        <p>
+                            Or sign up with
+                        </p>
+
+                        <span></span>
+
+                    </div>
+
+
+                    <!-- Social Signup -->
+
+                    <div class="social-buttons">
+
+                        <button type="button" class="social-button">
+
+                            <span class="google-icon">
+                                G
+                            </span>
+
+                            <span>
+                                Continue with Google
+                            </span>
+
+                        </button>
+
+
+                        <button type="button" class="social-button">
+
+                            <i class="bi bi-github"></i>
+
+                            <span>
+                                Continue with GitHub
+                            </span>
+
+                        </button>
+
+                    </div>
+
+
+                </form>
+
+
+                <!-- Login -->
+
+                <div class="already-account">
+
+                    <span>
+                        Already have an account?
+                    </span>
+
+                    <a href="#{{url_for('login')}}">
+                        Login
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================
+         Password Toggle
+    ========================== -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+
+    <script>
+
+        function togglePassword(inputId, iconId) {
+
+            const input = document.getElementById(inputId);
+            const icon = document.getElementById(iconId);
+
+            if (input.type === "password") {
+
+                input.type = "text";
+
+                icon.classList.remove("bi-eye");
+                icon.classList.add("bi-eye-slash");
+
+            } else {
+
+                input.type = "password";
+
+                icon.classList.remove("bi-eye-slash");
+                icon.classList.add("bi-eye");
+
+            }
+        }
+
+    </script>
+
+</body>
+
+</html>
