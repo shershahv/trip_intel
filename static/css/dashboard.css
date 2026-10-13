@@ -1,0 +1,496 @@
+
+/* Center the dashboard and limit its width on large displays */
+.tripintel-dashboard {
+    width: 100%;
+    max-width: 1600px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 24px;
+    padding-right: 24px;
+    color: #12315f;
+}
+
+/* Keep the dashboard comfortable on standard laptop screens */
+@media (min-width: 1200px) {
+    .tripintel-dashboard {
+        max-width: 1440px;
+        padding-left: 28px;
+        padding-right: 28px;
+    }
+}
+
+/* Give extra room on larger desktops without stretching indefinitely */
+@media (min-width: 1600px) {
+    .tripintel-dashboard {
+        max-width: 1500px;
+    }
+}
+
+/* Reduce side padding on mobile */
+@media (max-width: 575.98px) {
+    .tripintel-dashboard {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+}
+
+/* TripIntel Dashboard */
+
+.tripintel-dashboard {
+    color: #12315f;
+}
+
+.tripintel-dashboard .text-muted {
+    color: #6d83a3 !important;
+}
+
+/* Welcome banner */
+.dashboard-hero {
+    min-height: 195px;
+    display: flex;
+    align-items: center;
+    padding: 30px 24px;
+    border-radius: 14px;
+    color: #fff;
+    background:
+        linear-gradient(90deg, rgba(4, 66, 126, .94), rgba(9, 100, 170, .56)),
+        url("/static/images/dashboard-mountains.jpg") center 48% / cover,
+        linear-gradient(120deg, #0756a0, #50b4e8);
+    overflow: hidden;
+}
+
+.hero-content {
+    width: 100%;
+    max-width: 650px;
+}
+
+.dashboard-hero h1 {
+    font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+    font-weight: 750;
+    margin-bottom: 8px;
+}
+
+.dashboard-hero p {
+    margin-bottom: 20px;
+}
+
+.hero-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #fff;
+    border-radius: 12px;
+    padding: 6px 8px 6px 15px;
+    color: #24517f;
+}
+
+.hero-search .form-control {
+    border: 0;
+    box-shadow: none;
+    min-width: 0;
+}
+
+.hero-search .btn {
+    flex-shrink: 0;
+}
+
+/* Statistics */
+.stat-card {
+    height: 100%;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 18px 14px;
+    background: #fff;
+    border: 1px solid #e0ebfa;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(25, 83, 145, .035);
+}
+
+.stat-icon,
+.api-icon,
+.inspiration-icon {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 1.35rem;
+}
+
+.stat-card p {
+    margin: 4px 0;
+    font-size: .82rem;
+    font-weight: 600;
+}
+
+.stat-card h3 {
+    margin: 5px 0;
+    font-size: 1.55rem;
+    font-weight: 750;
+    overflow-wrap: anywhere;
+}
+
+.stat-card small {
+    display: block;
+    color: #7288a8;
+    font-size: .7rem;
+}
+
+.stat-blue {
+    color: #0878ed;
+    background: #e0efff;
+}
+
+.stat-green {
+    color: #079b78;
+    background: #d8f7e9;
+}
+
+.stat-purple {
+    color: #6654e8;
+    background: #e8e3ff;
+}
+
+.stat-orange {
+    color: #e68a08;
+    background: #ffebc8;
+}
+
+/* Trips */
+.trips-section {
+    border: 1px solid #e3edfa !important;
+}
+
+.trip-section-icon {
+    font-size: 1.8rem;
+    color: #0878ed;
+}
+
+.section-title {
+    font-size: 1.45rem;
+    font-weight: 750;
+}
+
+.trip-search {
+    border-color: #dce8f7;
+    border-radius: 10px;
+    padding: 10px 14px;
+}
+
+.trip-card {
+    overflow: hidden;
+    border: 1px solid #dce9fa;
+    border-radius: 11px;
+    background: #fff;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.trip-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 24px rgba(24, 83, 145, .09);
+}
+
+.trip-image {
+    height: 125px;
+    position: relative;
+    background-color: #e5effa;
+    background-position: center;
+    background-size: cover;
+}
+
+/* Optional destination images */
+.trip-image-0 {
+    background-image:
+        linear-gradient(0deg, rgba(8, 44, 82, .2), transparent),
+        url("/static/images/istanbul.jpg");
+}
+
+.trip-image-1 {
+    background-image:
+        linear-gradient(0deg, rgba(8, 44, 82, .2), transparent),
+        url("/static/images/bali.jpg");
+}
+
+.trip-image-2 {
+    background-image:
+        linear-gradient(0deg, rgba(8, 44, 82, .2), transparent),
+        url("/static/images/dubai.jpg");
+}
+
+.trip-image-label {
+    position: absolute;
+    left: 12px;
+    bottom: 10px;
+    padding: 4px 9px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, .94);
+    color: #24517f;
+    font-size: .72rem;
+}
+
+.trip-name {
+    font-size: 1.05rem;
+    font-weight: 750;
+    overflow-wrap: anywhere;
+}
+
+.trip-location {
+    color: #6884aa;
+    font-size: .82rem;
+}
+
+.trip-dates {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid #e7eef8;
+}
+
+.trip-dates > div + div {
+    border-left: 1px solid #e7eef8;
+    padding-left: 12px;
+}
+
+.trip-dates small,
+.trip-budget small {
+    display: block;
+    color: #6d85a8;
+    font-size: .72rem;
+}
+
+.trip-dates p,
+.trip-budget p {
+    color: #173b6c;
+    font-size: .78rem;
+    font-weight: 650;
+    margin: 5px 0 0;
+    overflow-wrap: anywhere;
+}
+
+.trip-budget {
+    padding-top: 12px;
+}
+
+.trip-card .btn {
+    font-size: .82rem;
+}
+
+.empty-trips {
+    color: #6680a3;
+}
+
+.empty-trips > i {
+    font-size: 3rem;
+    color: #7da9e3;
+}
+
+.empty-trips h3 {
+    color: #173b6c;
+    font-size: 1.2rem;
+    margin-top: 12px;
+}
+
+/* Inspiration */
+.inspiration-banner {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 15px;
+    border: 1px solid #dceafd;
+    border-radius: 10px;
+    background: #f0f7ff;
+}
+
+.inspiration-icon {
+    color: #0878ed;
+    background: #d9ebff;
+}
+
+.inspiration-banner h3 {
+    font-size: .9rem;
+    font-weight: 750;
+    margin-bottom: 4px;
+}
+
+.inspiration-banner p {
+    font-size: .76rem;
+    color: #6d83a3;
+    margin: 0;
+}
+
+.inspiration-banner a {
+    color: #0878ed;
+    font-size: .82rem;
+    font-weight: 650;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+/* API Sidebar */
+.api-sidebar {
+    border: 1px solid #e0ebfa !important;
+    gap: 12px;
+}
+
+.api-heading-icon {
+    font-size: 1.5rem;
+    color: #0878ed;
+}
+
+.api-main-title {
+    font-size: 1rem;
+    font-weight: 750;
+    margin-bottom: 3px;
+}
+
+.api-card {
+    padding: 13px;
+    border: 1px solid #e0ebfa;
+    border-radius: 10px;
+    background: #fff;
+}
+
+.api-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.api-icon {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    font-size: 1.15rem;
+}
+
+.api-card-heading h3 {
+    font-size: .85rem;
+    font-weight: 750;
+    margin-bottom: 5px;
+}
+
+.api-card-heading > .bi-chevron-right {
+    color: #0878ed;
+}
+
+.api-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: .67rem;
+}
+
+.api-status > span {
+    width: 7px;
+    height: 7px;
+    display: inline-block;
+    border-radius: 50%;
+}
+
+.status-pending {
+    color: #8190a5;
+}
+
+.status-pending > span {
+    background: #a9b7ca;
+}
+
+.status-local {
+    color: #079b78;
+}
+
+.status-local > span {
+    background: #10b995;
+}
+
+.api-placeholder {
+    margin-top: 12px;
+    padding: 12px;
+    border-radius: 8px;
+    background: #f6f9fe;
+    text-align: center;
+}
+
+.api-placeholder > i {
+    font-size: 1.65rem;
+    color: #75a7e7;
+}
+
+.api-placeholder p {
+    color: #526e92;
+    font-size: .78rem;
+    margin: 5px 0;
+}
+
+.api-placeholder small {
+    color: #8a9bb3;
+    font-size: .7rem;
+}
+
+.api-placeholder .form-select {
+    font-size: .75rem;
+}
+
+.essentials-list {
+    display: grid;
+    gap: 8px;
+    padding: 13px 0 0;
+    margin: 0;
+    list-style: none;
+}
+
+.essentials-list li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: .76rem;
+    color: #526e92;
+}
+
+.essentials-list i {
+    color: #0bb99a;
+}
+
+/* Responsive adjustments */
+@media (max-width: 575.98px) {
+    .dashboard-hero {
+        min-height: 210px;
+        padding: 22px 16px;
+    }
+
+    .hero-search {
+        flex-wrap: wrap;
+    }
+
+    .hero-search .btn {
+        width: 100%;
+    }
+
+    .stat-card {
+        padding: 14px 10px;
+        gap: 9px;
+    }
+
+    .stat-icon {
+        width: 38px;
+        height: 38px;
+        min-width: 38px;
+        font-size: 1.05rem;
+    }
+
+    .stat-card h3 {
+        font-size: 1.25rem;
+    }
+
+    .inspiration-banner {
+        flex-wrap: wrap;
+    }
+
+    .inspiration-banner a {
+        margin-left: 60px !important;
+    }
+}

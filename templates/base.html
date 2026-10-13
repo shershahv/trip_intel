@@ -16,18 +16,24 @@
     <!-- Custom CSS -->
     <link rel="stylesheet" href="/static/css/style.css">
 
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+
+
     {% block head %}{% endblock %}
 </head>
 
 <body class="bg-light">
 
-   
+
     <!-- Navigation -->
     <nav class="navbar navbar-expand-lg bg-white border-bottom">
         <div class="container">
 
             <!-- Brand -->
-            <a class="navbar-brand fw-bold fs-4" href="#">
+            <a class="navbar-brand fw-bold fs-4" href="{{ url_for('dashboard') }}">
                 Trip<span class="text-primary">Intel</span>
             </a>
 
@@ -77,14 +83,14 @@
     <!-- Flash Messages
  -->
 
- {% with messages = get_flashed_messages(with_categories=True) %}
+    {% with messages = get_flashed_messages(with_categories=True) %}
     {% if messages %}
 
     {% for category, message in messages %}
-    
+
 
     <div class="alert alert-{{category}} alert-dismissible fade show" role="alert">
-          {{message}}
+        {{message}}
         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
     </div>
 
@@ -123,7 +129,7 @@
 
 
     <!-- Bootstrap JavaScript -->
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
         crossorigin="anonymous"></script>
     {% block scripts %}{% endblock %}

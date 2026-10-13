@@ -1,16 +1,32 @@
 import os
-from datetime import date
 from dataclasses import asdict
+from datetime import date
 
 from dotenv import load_dotenv
-from flask import Flask, abort, flash, redirect, render_template, request, session, url_for
+from flask import (
+    Flask,
+    abort,
+    flash,
+    redirect,
+    render_template,
+    request,
+    session,
+    url_for,
+)
+from flask_login import (
+    LoginManager,
+    current_user,
+    login_required,
+    login_user,
+    logout_user,
+)
 from sqlalchemy import select
-from werkzeug.security import generate_password_hash, check_password_hash
-from GeocodingClient import GeocodingClient, Destination
-from TripService import TripService
-from models import db, Trips, Users
+from werkzeug.security import check_password_hash, generate_password_hash
 
-from flask_login import LoginManager, login_user, logout_user, login_required, current_user
+from GeocodingClient import Destination, GeocodingClient, GeocodingServiceError
+from models import Trips, Users, db
+from TripService import TripService
+
 load_dotenv()
 
 geoapify_api_key = os.getenv("GEOAPIFY_API_KEY")
@@ -23,13 +39,24 @@ app.config["SECRET_KEY"] = os.getenv("FLASK_SECRET_KEY")
 app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///tripintel.db"
 db.init_app(app)
 
+# Authentication
 login_manager = LoginManager()
 login_manager.init_app(app)
 login_manager.login_view = "login"
 
+
 @login_manager.user_loader
 def load_user(user_id):
-    return db.session.execute(db.select(Users).filter(Users.id == int(user_id))).scalar_one_or_none()
+    return db.session.execute(
+        db.select(Users).filter(Users.id == int(user_id))
+    ).scalar_one_or_none()
+
+
+# ERROR HANDLERS
+@app.errorhandler(404)
+def page_not_found(error):
+    return "page does not exists 404!", 404
+
 
 @app.route("/create_trip", methods=["GET", "POST"])
 @login_required
@@ -45,24 +72,35 @@ def create_trip():
         currency = request.form.get("currency")
         if action == "search":
             # Search for the destination
-            trip_destinations = trip_service.search_destination(trip_destination_name)
-            session["destinations"] = [asdict(dest) for dest in trip_destinations]
-            return render_template(
-                "create_trip.html",
-                destinations=trip_destinations,
-                trip_name=trip_name,
-                trip_destination_name=trip_destination_name,
-                
-            )
-
+            try:
+                trip_destinations = trip_service.search_destination(trip_destination_name)
+                session["destinations"] = [asdict(dest) for dest in trip_destinations]
+                return render_template(
+                    "create_trip.html",
+                    destinations=trip_destinations,
+                    trip_name=trip_name,
+                    trip_destination_name=trip_destination_name,
+                )
+            except GeocodingServiceError as e:
+                flash("Geocoding service unavailabe: Please try again later and make sure you have an active internet connection","danger")
+                return redirect(url_for("create_trip"))
         elif action == "create":
             trip_start_date = date.fromisoformat(request.form.get("start_date"))
             trip_end_date = date.fromisoformat(request.form.get("end_date"))
             trip_budget = float(request.form.get("budget"))
             place_id = request.form.get("place_id")
             print(f"Selected place_id: {place_id}")
-            selected_destination =  next((dest for dest in session.get("destinations", []) if dest["place_id"] == place_id), None)
-            trip_destination = Destination(**selected_destination) if selected_destination else None
+            selected_destination = next(
+                (
+                    dest
+                    for dest in session.get("destinations", [])
+                    if dest["place_id"] == place_id
+                ),
+                None,
+            )
+            trip_destination = (
+                Destination(**selected_destination) if selected_destination else None
+            )
             if trip_destination is None:
                 print("Error: Selected destination not found in session.")
                 return render_template(
@@ -82,7 +120,7 @@ def create_trip():
                 trip_end_date=trip_end_date,
                 trip_budget=trip_budget,
                 currency=currency,
-                user=current_user
+                user=current_user,
             )
 
             db.session.add(trip)
@@ -90,17 +128,18 @@ def create_trip():
             print(current_user.id)
             print(trip.user_id)
 
-            print(f"Trip created: {trip.trip_name}, Destination: {trip.trip_destination}, Start Date: {trip.start_date}, End Date: {trip.end_date}, Budget: {trip.budget}, Currency: {trip.currency}")
+            print(
+                f"Trip created: {trip.trip_name}, Destination: {trip.trip_destination}, Start Date: {trip.start_date}, End Date: {trip.end_date}, Budget: {trip.budget}, Currency: {trip.currency}"
+            )
 
     return render_template("create_trip.html")
-
 
 
 @app.route("/dashboard")
 @login_required
 def dashboard():
     trips = current_user.trips
-        
+
     return render_template("index.html", trips=trips)
 
 
@@ -109,7 +148,9 @@ def dashboard():
 def view_trip(trip_id):
     # Retrieve the requested trip securely
     # Render a template with that trip
-    query = select(Trips).where(Trips.user_id == current_user.id).where(Trips.id == trip_id)
+    query = (
+        select(Trips).where(Trips.user_id == current_user.id).where(Trips.id == trip_id)
+    )
     result = db.session.execute(query).scalar_one_or_none()
     if result:
         return render_template("view_trip.html", trip=result)
@@ -117,17 +158,14 @@ def view_trip(trip_id):
     abort(404)
 
 
-@app.errorhandler(404)
-def page_not_found(error):
-    return "page does not exists 404!", 404
-
-
 @app.route("/login", methods=["GET", "POST"])
 def login():
     if request.method == "POST":
         email = request.form.get("email")
         password = request.form.get("password")
-        user = db.session.execute(db.select(Users).filter(Users.email == email)).scalar_one_or_none()
+        user = db.session.execute(
+            db.select(Users).filter(Users.email == email)
+        ).scalar_one_or_none()
         if user and check_password_hash(user.password_hash, password):
             login_user(user)
             flash("Logged in successfully!", "success")
@@ -145,6 +183,7 @@ def logout():
     flash("You have been logged out.", "success")
     return redirect(url_for("login"))
 
+
 @app.route("/signup", methods=["GET", "POST"])
 def signup():
     if request.method == "POST":
@@ -155,10 +194,14 @@ def signup():
         if password != confirm_password:
             flash("Passwords do not match. Please try again.", "warning")
             return render_template("signup.html")
-        user = db.session.execute(db.select(Users).filter(Users.email == email)).scalar_one_or_none()
+        user = db.session.execute(
+            db.select(Users).filter(Users.email == email)
+        ).scalar_one_or_none()
         if not user:
             hashed_password = generate_password_hash(password)
-            new_user = Users(username=username, email=email, password_hash=hashed_password)
+            new_user = Users(
+                username=username, email=email, password_hash=hashed_password
+            )
             db.session.add(new_user)
             db.session.commit()
             login_user(new_user)
@@ -168,6 +211,7 @@ def signup():
             flash("Email already exists. Please log in.", "danger")
             return render_template("signup.html")
     return render_template("signup.html")
+
 
 if __name__ == "__main__":
     app.run("127.0.0.1", port=8080, debug=True)
