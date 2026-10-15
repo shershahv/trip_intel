@@ -73,7 +73,9 @@ def create_trip():
         if action == "search":
             # Search for the destination
             try:
-                trip_destinations = trip_service.search_destination(trip_destination_name)
+                trip_destinations = trip_service.search_destination(
+                    trip_destination_name
+                )
                 session["destinations"] = [asdict(dest) for dest in trip_destinations]
                 return render_template(
                     "create_trip.html",
@@ -82,7 +84,10 @@ def create_trip():
                     trip_destination_name=trip_destination_name,
                 )
             except GeocodingServiceError as e:
-                flash("Geocoding service unavailabe: Please try again later and make sure you have an active internet connection","danger")
+                flash(
+                    "Geocoding service unavailabe: Please try again later and make sure you have an active internet connection",
+                    "danger",
+                )
                 return redirect(url_for("create_trip"))
         elif action == "create":
             trip_start_date = date.fromisoformat(request.form.get("start_date"))
@@ -135,6 +140,78 @@ def create_trip():
     return render_template("create_trip.html")
 
 
+@app.route("/edit_trip/<int:trip_id>", methods=["GET", "POST"])
+@login_required
+def edit_trip(trip_id):
+    query = (
+        select(Trips).where(Trips.user_id == current_user.id).where(Trips.id == trip_id)
+    )
+    result = db.session.execute(query).scalar_one_or_none()
+    if request.method == "POST":
+        action = request.form.get("action")
+        print(f"action {action}")
+        if action == "change":
+            trip_destination_name = request.form.get("destination_search")
+            try:
+                print(action)
+                trip_service = TripService(geocoding_client=geocoding_client)
+                trip_destinations = trip_service.search_destination(
+                    trip_destination_name
+                )
+                session["destinations"] = [asdict(dest) for dest in trip_destinations]
+                return render_template(
+                    "edit_trip.html", trip=result, destinations=trip_destinations
+                )
+
+            except GeocodingServiceError as e:
+                flash(
+                    "Geocoding service unavailabe: Please try again later and make sure you have an active internet connection",
+                    "danger",
+                )
+                return redirect(url_for("edit_trip", trip_id=trip_id))
+        if action == "save":
+            place_id = request.form.get("place_id")
+            result.place_id = place_id
+            result.start_date = date.fromisoformat(request.form.get("start_date"))
+            result.end_date = date.fromisoformat(request.form.get("end_date"))
+            result.budget = float(request.form.get("budget"))
+            result.currency = request.form.get("currency")
+            
+            selected_destination = next(
+                (
+                    dest
+                    for dest in session.get("destinations")
+                    if place_id == dest["place_id"]
+                ),
+                None,
+            )
+            trip_destination = (
+                Destination(**selected_destination) if selected_destination else None
+            )
+
+            if trip_destination is None:
+                print("Error: Selected destination not found in session.")
+                flash("please select one of the destinations","warning")
+                return redirect(url_for("edit_trip", trip_id=trip_id))
+            
+            result.trip_name = request.form.get("trip_name")
+            result.trip_destination = trip_destination.name
+            result.latitude = trip_destination.latitude
+            result.longitude = trip_destination.longitude
+            result.state = trip_destination.state
+            result.country = trip_destination.country
+            db.session.commit()
+            flash("Update Success", "success")            
+                            
+            return redirect(url_for("dashboard"))
+
+
+    if result:
+        print(result)
+        return render_template("edit_trip.html", trip=result)
+    abort(404)
+
+
 @app.route("/dashboard")
 @login_required
 def dashboard():
@@ -143,7 +220,7 @@ def dashboard():
     return render_template("index.html", trips=trips)
 
 
-@app.route("/trips/<int:trip_id>")
+@app.route("/trips/<int:trip_id>", methods=["GET", "POST"])
 @login_required
 def view_trip(trip_id):
     # Retrieve the requested trip securely
@@ -173,6 +250,7 @@ def login():
         else:
             flash("Invalid email or password. Please try again.", "danger")
             return render_template("login.html")
+
     return render_template("login.html")
 
 

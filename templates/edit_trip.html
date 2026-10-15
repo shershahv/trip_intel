@@ -1,0 +1,351 @@
+
+  {% extends 'base.html' %}
+  {% block head %}
+    
+  <style>
+    .edit-trip-page {
+      max-width: 1440px;
+      margin: auto
+    }
+
+    .trip-panel {
+      background: #fff;
+      border: 1px solid #e2eaf4;
+      border-radius: 14px;
+      box-shadow: 0 4px 18px rgba(25, 65, 110, .04)
+    }
+
+    .section-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: #eaf3ff;
+      color: #0d6efd;
+      flex-shrink: 0
+    }
+
+    .form-section+.form-section {
+      border-top: 1px solid #e8eef6;
+      margin-top: 1.5rem;
+      padding-top: 1.5rem
+    }
+    
+    .form-label {
+      font-size: .9rem;
+      font-weight: 500;
+      color: #314766
+    }
+
+    .form-control,
+    .form-select {
+      min-height: 42px;
+      border-color: #d8e3f0;
+      border-radius: 8px
+    }
+
+    .destination-details,
+    .tip-box {
+      background: #f2f7ff;
+      border: 1px solid #dfebfb;
+      border-radius: 10px
+    }
+
+    .destination-thumb {
+      width: 96px;
+      height: 72px;
+      object-fit: cover;
+      border-radius: 8px
+    }
+
+    .trip-cover {
+      width: 100%;
+      height: 220px;
+      object-fit: cover
+    }
+
+    .interest-option {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      padding: .45rem .75rem;
+      border: 1px solid #dce8f7;
+      border-radius: 999px;
+      background: #f8fbff;
+      color: #34506f;
+      font-size: .85rem;
+      cursor: pointer
+    }
+
+    .interest-option:has(input:checked) {
+      background: #e8f2ff;
+      border-color: #9bc5ff;
+      color: #0d6efd
+    }
+    
+    .summary-row {
+      display: flex;
+      gap: .75rem;
+      align-items: flex-start;
+      color: #60758f;
+      font-size: .9rem;
+      margin-bottom: 1rem
+    }
+
+    .summary-row i {
+      width: 18px;
+      color: #52749e
+    }
+
+    .summary-divider {
+      border-top: 1px solid #e8eef6;
+      margin: 1.15rem 0
+    }
+
+    .sticky-summary {
+      position: sticky;
+      top: 1rem
+    }
+
+    @media(max-width:991.98px) {
+      .sticky-summary {
+        position: static
+      }
+
+      .trip-cover {
+        height: 190px
+      }
+    }
+    </style>
+    {% endblock %}
+
+
+
+    {% block content %}
+  <main class="edit-trip-page py-4 px-3">
+    <div class="mb-4">
+      <a href="#" class="text-decoration-none small"><i class="bi bi-arrow-left me-1"></i>Back to My Trips</a>
+      <div class="d-flex align-items-center gap-3 mt-3">
+        <span class="section-icon"><i class="bi bi-pencil-square fs-5"></i></span>
+        <div>
+          <h1 class="h3 fw-bold mb-1">Edit Trip</h1>
+          <p class="text-secondary mb-0">Update your trip details and make it perfect for your next adventure.</p>
+        </div>
+      </div>
+    </div>
+
+    <form method="POST">
+      <div class="row g-4">
+        <div class="col-lg-8">
+          <div class="trip-panel p-3 p-md-4">
+            <section class="form-section mt-0 pt-0 border-0">
+              <div class="d-flex align-items-center gap-2 mb-4"><span class="section-icon"><i
+                    class="bi bi-file-earmark-text fs-5"></i></span>
+                <h2 class="h5 fw-bold mb-0">Basic Information</h2>
+              </div>
+              <div class="row g-3">
+                <div class="col-md-6"><label for="trip_name" class="form-label">Trip Name <span
+                      class="text-danger">*</span></label><input class="form-control" id="trip_name" name="trip_name"
+                    value="{{trip.trip_name}}" maxlength="100" required></div>
+                <div class="col-md-6"><label for="currency" class="form-label">Currency <span
+                      class="text-danger">*</span></label><select class="form-select" id="currency" name="currency"
+                    required>
+                    
+                    <option value="{{trip.currency}}" selected>{{trip.currency}} </option>
+                    <option value="USD" >USD ($)</option>
+                    <option value="EUR">EUR (€)</option>
+                    <option value="GBP">GBP (£)</option>
+                    <option value="AFN">AFN (؋)</option>
+                    <option value="TRY">TRY (₺)</option>
+                  </select></div>
+                <div class="col-md-6"><label for="budget" class="form-label">Budget (Total)</label>
+                  <div class="input-group"><input type="number" class="form-control" id="budget" name="budget"
+                      value="{{trip.budget}}" min="0" step="0.01"><span class="input-group-text" id="currency-addon">USD</span>
+                  </div>
+                </div>
+                <div class="col-md-6"><label for="duration" class="form-label">Duration</label><input
+                    class="form-control bg-light" id="duration" value="11 days" readonly>
+                  <div class="form-text">Calculated from your dates.</div>
+                </div>
+              </div>
+            </section>
+
+            <section class="form-section">
+              <div class="d-flex align-items-center gap-2 mb-3"><span class="section-icon"><i
+                    class="bi bi-geo-alt fs-5"></i></span>
+                <h2 class="h5 fw-bold mb-0">Destination</h2>
+              </div>
+              <label for="destination_search" class="form-label">Destination <span class="text-danger">*</span></label>
+              <div class="input-group mb-3">
+                <input class="form-control" id="destination_search"
+                  name="destination_search" value="{{trip.trip_destination}}" placeholder="Search for a city or destination"
+                  required><button value="change" class="btn btn-outline-primary" type="submit" id="changeDestinationBtn" name="action"><i
+                    class="bi bi-geo-alt me-1" ></i>Change</button></div>
+                     <div class="mb-4">
+                                <label class="form-label fw-semibold">
+                                    Select a destination from the search results below:
+                                </label>
+
+                                <div class="row g-2">
+                                    {% for destination in destinations %}
+
+                                    <div class="col-sm-6 col-md-4">
+                                        <div class="form-check border rounded p-3">
+                                            <input class="form-check-input" type="radio" name="place_id"
+                                                value="{{destination.place_id}}" id="destination">
+                                            <label class="form-check-label" for="destination">
+                                                {{ destination.name }} - {{ destination.country }} - {{
+                                                destination.state }}
+                                            </label>
+                                        </div>
+                                    </div>
+                                    {% endfor %}
+                                </div>
+
+                            </div>
+              <div class="destination-details p-3">
+                <div class="row align-items-center g-3">
+                  <div class="col-auto"><img class="destination-thumb"
+                      src="https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&fit=crop&w=300&q=80"
+                      alt="Istanbul destination preview"></div>
+                  <div class="col">
+                    <div class="row g-3">
+                      <div class="col-sm-4">
+                        <div class="small text-secondary">Country</div>
+                        <div class="fw-semibold" id="countryPreview">Türkiye</div>
+                      </div>
+                      <div class="col-sm-4">
+                        <div class="small text-secondary">State / Region</div>
+                        <div class="fw-semibold" id="statePreview">Istanbul</div>
+                      </div>
+                      <div class="col-sm-4">
+                        <div class="small text-secondary">Coordinates</div>
+                        <div class="small text-secondary" id="coordinatesPreview">41.0082, 28.9784</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-text mt-2">The Change button is a placeholder for your Geoapify destination-selection
+                  flow.</div>
+              </div>
+            </section>
+
+            <section class="form-section">
+              <div class="d-flex align-items-center gap-2 mb-3"><span class="section-icon"><i
+                    class="bi bi-calendar3 fs-5"></i></span>
+                <h2 class="h5 fw-bold mb-0">Dates</h2>
+              </div>
+              <div class="row g-3">
+                <div class="col-md-6"><label for="start_date" class="form-label">Start Date <span
+                      class="text-danger">*</span></label><input type="date" class="form-control" id="start_date"
+                    name="start_date" value="{{trip.start_date}}" required></div>
+                <div class="col-md-6"><label for="end_date" class="form-label">End Date <span
+                      class="text-danger">*</span></label><input type="date" class="form-control" id="end_date"
+                    name="end_date" value="{{trip.end_date}}" required></div>
+                <div class="col-12">
+                  <div class="alert alert-danger py-2 d-none mb-0" id="dateError">The end date must be on or after the
+                    start date.</div>
+                </div>
+              </div>
+            </section>
+
+
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mt-4 p-3 rounded-3 bg-light">
+              <a href="#" class="btn btn-outline-secondary px-4">Cancel</a>
+              <button type="submit" class="btn btn-primary px-4" name="action" value="save"><i class="bi bi-floppy me-2"></i>Save Changes</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="col-lg-4">
+          <div class="trip-panel overflow-hidden sticky-summary">
+            <div class="position-relative"><img class="trip-cover"
+                src="https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&fit=crop&w=1000&q=85"
+                alt="Istanbul skyline"><span
+                class="badge text-bg-success position-absolute top-0 end-0 m-3">Planned</span></div>
+            <div class="p-3 p-md-4">
+              <h2 class="h5 fw-bold mb-3" id="summaryTitle">Istanbul Adventure</h2>
+              <div class="summary-row"><i class="bi bi-calendar3"></i><span id="summaryDates">Apr 10, 2026 – Apr 20,
+                  2026</span></div>
+              <div class="summary-row"><i class="bi bi-clock"></i><span><span id="summaryDuration">11</span> days</span>
+              </div>
+              <div class="summary-row"><i class="bi bi-wallet2"></i><span><span id="summaryBudget">1200</span> <span
+                    id="summaryCurrency">USD</span></span></div>
+              <div class="summary-divider"></div>
+              <h3 class="h6 fw-bold mb-3"><i class="bi bi-geo-alt me-2"></i>Destination Details</h3>
+              <div class="small text-secondary mb-2">Istanbul, Türkiye</div>
+              <div class="small text-secondary mb-3" id="summaryCoordinates">41.0082° N, 28.9784° E</div>
+              <div class="rounded-3 bg-light p-3 text-center mb-3"><i class="bi bi-map fs-3 text-primary"></i>
+                <div class="small text-secondary mt-1">Destination map preview</div>
+                <div class="small">Map integration can be added here.</div>
+              </div>
+              <div class="summary-divider"></div>
+              <h3 class="h6 fw-bold mb-3"><i class="bi bi-lightbulb me-2"></i>Planning Tip</h3>
+              <div class="tip-box p-3 small text-secondary"><i class="bi bi-info-circle text-primary me-2"></i>You can
+                update your dates, budget, destination, and interests at any time.</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </form>
+  
+{% endblock %}
+ {% block scripts %}
+  <script>
+    
+    document.addEventListener("DOMContentLoaded", () => {
+      const start = document.getElementById("start_date");
+      const end = document.getElementById("end_date");
+      const dateError = document.getElementById("dateError");
+      const duration = document.getElementById("duration");
+
+      function updateDates() {
+        if (!start.value || !end.value) return true;
+        const startDate = new Date(start.value + "T00:00:00");
+        const endDate = new Date(end.value + "T00:00:00");
+        const valid = endDate >= startDate;
+        dateError.classList.toggle("d-none", valid);
+        end.setCustomValidity(valid ? "" : "End date must be on or after the start date.");
+        if (!valid) return false;
+
+        const days = Math.floor((endDate - startDate) / 86400000) + 1;
+        duration.value = days + (days === 1 ? " day" : " days");
+        document.getElementById("summaryDuration").textContent = days;
+        const fmt = date => date.toLocaleDateString(undefined, { month: "short", day: "2-digit", year: "numeric" });
+        document.getElementById("summaryDates").textContent = fmt(startDate) + " – " + fmt(endDate);
+        return true;
+      }
+
+      function updateBudget() {
+        const currency = document.getElementById("currency").value;
+        document.getElementById("currency-addon").textContent = currency;
+        document.getElementById("summaryCurrency").textContent = currency;
+        document.getElementById("summaryBudget").textContent = document.getElementById("budget").value || "0";
+      }
+
+      start.addEventListener("change", updateDates);
+      end.addEventListener("change", updateDates);
+      document.getElementById("budget").addEventListener("input", updateBudget);
+      document.getElementById("currency").addEventListener("change", updateBudget);
+      document.getElementById("trip_name").addEventListener("input", event => {
+        document.getElementById("summaryTitle").textContent = event.target.value || "Untitled Trip";
+      });
+      document.getElementById("changeDestinationBtn").addEventListener("click", () => {
+        document.getElementById("destination_search").focus();
+      });
+      document.querySelector("form").addEventListener("submit", event => {
+        if (!updateDates()) {
+          event.preventDefault();
+          end.reportValidity();
+        }
+      });
+      updateDates();
+      updateBudget();
+    });
+    
+      </script>
+
+
+      {% endblock %}
