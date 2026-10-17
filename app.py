@@ -83,7 +83,7 @@ def create_trip():
                     trip_name=trip_name,
                     trip_destination_name=trip_destination_name,
                 )
-            except GeocodingServiceError as e:
+            except GeocodingServiceError:
                 flash(
                     "Geocoding service unavailabe: Please try again later and make sure you have an active internet connection",
                     "danger",
@@ -167,7 +167,7 @@ def edit_trip(trip_id):
                     "edit_trip.html", trip=form_data, destinations=trip_destinations
                 )
 
-            except GeocodingServiceError as e:
+            except GeocodingServiceError:
                 flash(
                     "Geocoding service unavailabe: Please try again later and make sure you have an active internet connection",
                     "danger",
@@ -221,7 +221,7 @@ def edit_trip(trip_id):
                 return redirect(url_for("dashboard"))
 
             except ValueError:
-                flash(f"A field has inccorect value ,please insert correct value")
+                flash("A field has inccorect value ,please insert correct value")
                 return redirect(url_for("edit_trip", trip_id=trip_id))
 
     return render_template("edit_trip.html", trip=result)

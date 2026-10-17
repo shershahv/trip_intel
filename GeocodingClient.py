@@ -41,17 +41,17 @@ class GeocodingClient:
         except HTTPError as http_err:
             print(f"HTTP error occurred: {http_err}")
             raise GeocodingServiceError(
-                f"Geo Location service HTTP Error"
+                "Geo Location service HTTP Error"
             ) from http_err
         except Timeout as timeout_err:
             print(f"Request timed out: {timeout_err}")
             raise GeocodingServiceError(
-                f"Geo location service timeout Error"
+                "Geo location service timeout Error"
             ) from timeout_err
         except ConnectionError as conn_err:
             print(f"Connection Error: {conn_err}")
             raise GeocodingServiceError(
-                f"Could Not Connect to the Geo location service "
+                "Could Not Connect to the Geo location service "
             ) from conn_err
 
         try:
