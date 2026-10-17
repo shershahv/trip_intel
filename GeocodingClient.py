@@ -2,10 +2,12 @@ import json
 from dataclasses import dataclass
 
 import requests
-from requests.exceptions import HTTPError, Timeout, ConnectionError
+from requests.exceptions import ConnectionError, HTTPError, Timeout
+
 
 class GeocodingServiceError(Exception):
     pass
+
 
 @dataclass
 class Destination:
@@ -18,14 +20,16 @@ class Destination:
     result_type: str
     formatted: str
 
+
 class GeocodingClient:
+    """This class handle API requests to GeoApify's API"""
+
     def __init__(self, api_key, api_timeout=10):
         self.api_key = api_key
         self.api_url = "https://api.geoapify.com/v1/geocode/search"
         self.api_timeout = api_timeout
 
-
-#  Search Location
+    #  Search Location
     def search(self, location):
         try:
             response = requests.get(
@@ -36,16 +40,19 @@ class GeocodingClient:
             response.raise_for_status()  # Raise an exception for HTTP errors
         except HTTPError as http_err:
             print(f"HTTP error occurred: {http_err}")
-            raise GeocodingServiceError(f"Geo Location service HTTP Error") from http_err
+            raise GeocodingServiceError(
+                f"Geo Location service HTTP Error"
+            ) from http_err
         except Timeout as timeout_err:
             print(f"Request timed out: {timeout_err}")
-            raise GeocodingServiceError(f"Geo location service timeout Error") from timeout_err
+            raise GeocodingServiceError(
+                f"Geo location service timeout Error"
+            ) from timeout_err
         except ConnectionError as conn_err:
             print(f"Connection Error: {conn_err}")
-            raise GeocodingServiceError(f'Could Not Connect to the Geo location service ') from conn_err
-
-
-
+            raise GeocodingServiceError(
+                f"Could Not Connect to the Geo location service "
+            ) from conn_err
 
         try:
             response_json = response.json()
@@ -56,8 +63,7 @@ class GeocodingClient:
 
         return self.parse_results(response_json)
 
-
-# Parse Results
+    # Parse Results
     def parse_results(self, response_json) -> list[Destination]:
         location_results = []
         features = response_json.get("features", [])
@@ -85,5 +91,3 @@ class GeocodingClient:
                     )
                 )
         return location_results
-
-

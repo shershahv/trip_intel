@@ -28,12 +28,12 @@ from models import Trips, Users, db
 from TripService import TripService
 
 load_dotenv()
-
+# API clients
 geoapify_api_key = os.getenv("GEOAPIFY_API_KEY")
 
 geocoding_client = GeocodingClient(api_key=geoapify_api_key)
 
-
+# App and configs
 app = Flask("TripIntel", template_folder="./templates", static_folder="./static")
 app.config["SECRET_KEY"] = os.getenv("FLASK_SECRET_KEY")
 app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///tripintel.db"
@@ -147,11 +147,15 @@ def edit_trip(trip_id):
         select(Trips).where(Trips.user_id == current_user.id).where(Trips.id == trip_id)
     )
     result = db.session.execute(query).scalar_one_or_none()
+    if result is None:
+        abort(404)
     if request.method == "POST":
         action = request.form.get("action")
         print(f"action {action}")
+
         if action == "change":
             trip_destination_name = request.form.get("destination_search")
+            form_data = {'trip_name':request.form.get("trip_name"),'currency':request.form.get("currency"), 'budget':request.form.get("budget"), "trip_destination":request.form.get("destination_search"), "start_date":request.form.get("start_date"), "end_date":request.form.get("end_date")}
             try:
                 print(action)
                 trip_service = TripService(geocoding_client=geocoding_client)
@@ -160,7 +164,7 @@ def edit_trip(trip_id):
                 )
                 session["destinations"] = [asdict(dest) for dest in trip_destinations]
                 return render_template(
-                    "edit_trip.html", trip=result, destinations=trip_destinations
+                    "edit_trip.html", trip=form_data, destinations=trip_destinations
                 )
 
             except GeocodingServiceError as e:
@@ -169,18 +173,15 @@ def edit_trip(trip_id):
                     "danger",
                 )
                 return redirect(url_for("edit_trip", trip_id=trip_id))
+
+            
         if action == "save":
             place_id = request.form.get("place_id")
-            result.place_id = place_id
-            result.start_date = date.fromisoformat(request.form.get("start_date"))
-            result.end_date = date.fromisoformat(request.form.get("end_date"))
-            result.budget = float(request.form.get("budget"))
-            result.currency = request.form.get("currency")
             
             selected_destination = next(
                 (
                     dest
-                    for dest in session.get("destinations")
+                    for dest in session.get("destinations",[])
                     if place_id == dest["place_id"]
                 ),
                 None,
@@ -193,23 +194,38 @@ def edit_trip(trip_id):
                 print("Error: Selected destination not found in session.")
                 flash("please select one of the destinations","warning")
                 return redirect(url_for("edit_trip", trip_id=trip_id))
-            
-            result.trip_name = request.form.get("trip_name")
-            result.trip_destination = trip_destination.name
-            result.latitude = trip_destination.latitude
-            result.longitude = trip_destination.longitude
-            result.state = trip_destination.state
-            result.country = trip_destination.country
-            db.session.commit()
-            flash("Update Success", "success")            
-                            
-            return redirect(url_for("dashboard"))
+            try:
+                result.place_id = place_id
+                start_date = date.fromisoformat(request.form.get("start_date"))
+                end_date = date.fromisoformat(request.form.get("end_date"))
+                budget = float(request.form.get("budget"))
+                if budget < 0:
+                    flash("Budget can Not be Negative.", "danger")
+                    return redirect(url_for("edit_trip", trip_id=trip_id))
+                if end_date < start_date:
+                    flash("End date cannot be before start date.", "danger")
+                    return redirect(url_for("edit_trip", trip_id=trip_id))
+                result.start_date = start_date
+                result.end_date = end_date
+                result.budget = budget
+                result.currency = request.form.get("currency")
+                result.trip_name = request.form.get("trip_name")
+                result.trip_destination = trip_destination.name
+                result.latitude = trip_destination.latitude
+                result.longitude = trip_destination.longitude
+                result.state = trip_destination.state
+                result.country = trip_destination.country
+                db.session.commit()
+                flash("Update Success", "success")            
+                                
+                return redirect(url_for("dashboard"))
 
+            except ValueError:
+                flash(f"A field has inccorect value ,please insert correct value")
+                return redirect(url_for("edit_trip", trip_id=trip_id))
 
-    if result:
-        print(result)
-        return render_template("edit_trip.html", trip=result)
-    abort(404)
+    return render_template("edit_trip.html", trip=result)
+
 
 
 @app.route("/dashboard")
@@ -246,7 +262,7 @@ def login():
         if user and check_password_hash(user.password_hash, password):
             login_user(user)
             flash("Logged in successfully!", "success")
-            return redirect(url_for("create_trip"))
+            return redirect(url_for("dashboard"))
         else:
             flash("Invalid email or password. Please try again.", "danger")
             return render_template("login.html")
