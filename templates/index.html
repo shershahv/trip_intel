@@ -85,7 +85,7 @@
                         <div>
                             <p>Total Budget</p>
                             <h3>
-                                {{ total_budget|default(0) }}
+                                {{ trips| map(attribute='budget')|list| sum |default(0) }}
                             </h3>
                             <small>Across all trips</small>
                         </div>
@@ -230,7 +230,7 @@
                             <p class="text-muted">
                                 Your next adventure starts with a plan.
                             </p>
-                            <a href="#" class="btn btn-primary">
+                            <a href="{{ url_for('create_trip' ) }}" class="btn btn-primary">
                                 <i class="bi bi-plus-lg me-1"></i>
                                 Create Your First Trip
                             </a>

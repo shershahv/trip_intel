@@ -1,0 +1,137 @@
+
+/* TripIntel 404 page */
+
+.min-vh-75 {
+    min-height: 75vh;
+}
+
+.not-found-card {
+    background: #fff;
+    border: 1px solid #e3edfa;
+    border-radius: 24px;
+    box-shadow: 0 12px 40px rgba(27, 76, 135, 0.07);
+}
+
+.not-found-illustration {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 190px;
+}
+
+.illustration-circle {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 155px;
+    height: 155px;
+    border-radius: 50%;
+    background: #eaf4ff;
+    color: #1676dc;
+}
+
+.illustration-circle > i {
+    font-size: 6rem;
+    opacity: 0.9;
+}
+
+.floating-icon {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 4px 15px rgba(27, 76, 135, 0.12);
+    font-size: 1.2rem;
+}
+
+.floating-icon-one {
+    top: 5px;
+    right: 0;
+    color: #e69b25;
+}
+
+.floating-icon-two {
+    bottom: 0;
+    left: 0;
+    color: #1676dc;
+}
+
+.error-code {
+    position: absolute;
+    right: calc(50% - 145px);
+    bottom: -5px;
+    padding: 2px 12px;
+    border-radius: 12px;
+    background: #fff;
+    color: #1269c7;
+    font-size: 2.2rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.error-label {
+    display: inline-block;
+    padding: 7px 13px;
+    border-radius: 30px;
+    background: #eaf4ff;
+    color: #1269c7;
+    font-size: 0.75rem;
+    font-weight: 750;
+    letter-spacing: 1.2px;
+}
+
+.not-found-title {
+    color: #15365f;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.not-found-description {
+    max-width: 470px;
+    color: #71839c;
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+.not-found-footer {
+    border-top: 1px solid #e9eff7;
+    color: #8293aa;
+    font-size: 0.82rem;
+    line-height: 1.8;
+}
+
+.not-found-footer i {
+    color: #1676dc;
+}
+
+@media (max-width: 575.98px) {
+    .not-found-card {
+        padding: 28px 18px !important;
+        border-radius: 18px;
+    }
+
+    .illustration-circle {
+        width: 125px;
+        height: 125px;
+    }
+
+    .illustration-circle > i {
+        font-size: 5rem;
+    }
+
+    .error-code {
+        right: calc(50% - 120px);
+        font-size: 1.8rem;
+    }
+
+    .not-found-footer {
+        font-size: 0.76rem;
+    }
+}

@@ -1,0 +1,72 @@
+
+{% extends "base.html" %}
+
+{% block title %}Page Not Found | TripIntel{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center align-items-center min-vh-75">
+        <div class="col-12 col-md-10 col-lg-8 col-xl-7">
+
+            <div class="not-found-card text-center p-4 p-md-5">
+
+                <!-- Travel illustration -->
+                <div class="not-found-illustration mb-4">
+                    <div class="illustration-circle">
+                        <i class="bi bi-compass"></i>
+                        <span class="floating-icon floating-icon-one">
+                            <i class="bi bi-geo-alt-fill"></i>
+                        </span>
+                        <span class="floating-icon floating-icon-two">
+                            <i class="bi bi-airplane"></i>
+                        </span>
+                    </div>
+
+                    <div class="error-code">404</div>
+                </div>
+
+                <!-- Error message -->
+                <span class="error-label">
+                    <i class="bi bi-signpost-split me-1"></i>
+                    WRONG TURN?
+                </span>
+
+                <h1 class="not-found-title mt-3">
+                    Looks like you've<br class="d-none d-sm-block">
+                    taken a wrong turn.
+                </h1>
+
+                <p class="not-found-description mx-auto mt-3 mb-4">
+                    We couldn't find the page you're looking for.
+                    It may have moved, or the link might be incorrect.
+                    Let's get you back on track.
+                </p>
+
+                <!-- Actions -->
+                <div class="d-flex flex-column flex-sm-row justify-content-center gap-3">
+                    <a href="{{ url_for('dashboard') }}"
+                       class="btn btn-primary btn-lg px-4">
+                        <i class="bi bi-house-door me-2"></i>
+                        Back to Dashboard
+                    </a>
+
+                    <button type="button"
+                            class="btn btn-outline-primary btn-lg px-4"
+                            onclick="window.history.back()">
+                        <i class="bi bi-arrow-left me-2"></i>
+                        Go Back
+                    </button>
+                </div>
+
+                <div class="not-found-footer mt-5 pt-4">
+                    <i class="bi bi-globe-americas me-1"></i>
+                    Every great journey has a detour.
+                    <span class="fw-semibold">Keep exploring with TripIntel.</span>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

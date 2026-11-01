@@ -126,7 +126,7 @@
     {% block content %}
   <main class="edit-trip-page py-4 px-3">
     <div class="mb-4">
-      <a href="#" class="text-decoration-none small"><i class="bi bi-arrow-left me-1"></i>Back to My Trips</a>
+      <a href="{{ url_for('dashboard' ) }}" class="text-decoration-none small"><i class="bi bi-arrow-left me-1"></i>Back to My Trips</a>
       <div class="d-flex align-items-center gap-3 mt-3">
         <span class="section-icon"><i class="bi bi-pencil-square fs-5"></i></span>
         <div>
@@ -136,7 +136,7 @@
       </div>
     </div>
 
-    <form method="POST">
+    <form method="POST" action="{{ url_for('edit_trip', trip_id=trip.id ) }}">
       <div class="row g-4">
         <div class="col-lg-8">
           <div class="trip-panel p-3 p-md-4">
@@ -148,12 +148,12 @@
               <div class="row g-3">
                 <div class="col-md-6"><label for="trip_name" class="form-label">Trip Name <span
                       class="text-danger">*</span></label><input class="form-control" id="trip_name" name="trip_name"
-                    value="{{trip.trip_name}}" maxlength="100" required></div>
+                    value="{{form_data.get('trip_name',trip.trip_name)}}" maxlength="100" required></div>
                 <div class="col-md-6"><label for="currency" class="form-label">Currency <span
                       class="text-danger">*</span></label><select class="form-select" id="currency" name="currency"
                     required>
                     
-                    <option value="{{trip.currency}}" selected>{{trip.currency}} </option>
+                    <option value="{{form_data.get('currency',trip.currency)}}" selected>{{trip.currency}} </option>
                     <option value="USD" >USD ($)</option>
                     <option value="EUR">EUR (€)</option>
                     <option value="GBP">GBP (£)</option>
@@ -162,7 +162,7 @@
                   </select></div>
                 <div class="col-md-6"><label for="budget" class="form-label">Budget (Total)</label>
                   <div class="input-group"><input type="number" class="form-control" id="budget" name="budget"
-                      value="{{trip.budget}}" min="0" step="0.01"><span class="input-group-text" id="currency-addon">USD</span>
+                      value="{{form_data.get('budget',trip.budget)}}" min="0" step="0.01"><span class="input-group-text" id="currency-addon">USD</span>
                   </div>
                 </div>
                 <div class="col-md-6"><label for="duration" class="form-label">Duration</label><input
@@ -180,7 +180,7 @@
               <label for="destination_search" class="form-label">Destination <span class="text-danger">*</span></label>
               <div class="input-group mb-3">
                 <input class="form-control" id="destination_search"
-                  name="destination_search" value="{{trip.trip_destination}}" placeholder="Search for a city or destination"
+                  name="destination_search" value="{{form_data.get('trip_destination',trip.trip_destination)}}" placeholder="Search for a city or destination"
                   required><button value="change" class="btn btn-outline-primary" type="submit" id="changeDestinationBtn" name="action"><i
                     class="bi bi-geo-alt me-1" ></i>Change</button></div>
                      <div class="mb-4">
@@ -240,10 +240,10 @@
               <div class="row g-3">
                 <div class="col-md-6"><label for="start_date" class="form-label">Start Date <span
                       class="text-danger">*</span></label><input type="date" class="form-control" id="start_date"
-                    name="start_date" value="{{trip.start_date}}" required></div>
+                    name="start_date" value="{{form_data.get('start_date',trip.start_date)}}" required></div>
                 <div class="col-md-6"><label for="end_date" class="form-label">End Date <span
                       class="text-danger">*</span></label><input type="date" class="form-control" id="end_date"
-                    name="end_date" value="{{trip.end_date}}" required></div>
+                    name="end_date" value="{{form_data.get('end_date',trip.end_date)}}" required></div>
                 <div class="col-12">
                   <div class="alert alert-danger py-2 d-none mb-0" id="dateError">The end date must be on or after the
                     start date.</div>
@@ -253,7 +253,7 @@
 
 
             <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mt-4 p-3 rounded-3 bg-light">
-              <a href="#" class="btn btn-outline-secondary px-4">Cancel</a>
+              <a href="{{ url_for('view_trip', trip_id=trip.id ) }}" class="btn btn-outline-secondary px-4">Cancel</a>
               <button type="submit" class="btn btn-primary px-4" name="action" value="save"><i class="bi bi-floppy me-2"></i>Save Changes</button>
             </div>
           </div>

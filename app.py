@@ -55,8 +55,12 @@ def load_user(user_id):
 # ERROR HANDLERS
 @app.errorhandler(404)
 def page_not_found(error):
-    return "page does not exists 404!", 404
+    return render_template('404.html'), 404
 
+
+@app.route('/')
+def home():
+    return redirect(url_for('dashboard'))
 
 @app.route("/create_trip", methods=["GET", "POST"])
 @login_required
@@ -147,15 +151,18 @@ def edit_trip(trip_id):
         select(Trips).where(Trips.user_id == current_user.id).where(Trips.id == trip_id)
     )
     result = db.session.execute(query).scalar_one_or_none()
+    form_data = None
     if result is None:
         abort(404)
     if request.method == "POST":
         action = request.form.get("action")
+        form_data = {'trip_name':request.form.get("trip_name"),'currency':request.form.get("currency"), 'budget':request.form.get("budget"), "trip_destination":request.form.get("destination_search"), "start_date":request.form.get("start_date"), "end_date":request.
+        form.get("end_date")}
         print(f"action {action}")
 
+        
         if action == "change":
             trip_destination_name = request.form.get("destination_search")
-            form_data = {'trip_name':request.form.get("trip_name"),'currency':request.form.get("currency"), 'budget':request.form.get("budget"), "trip_destination":request.form.get("destination_search"), "start_date":request.form.get("start_date"), "end_date":request.form.get("end_date")}
             try:
                 print(action)
                 trip_service = TripService(geocoding_client=geocoding_client)
@@ -164,7 +171,7 @@ def edit_trip(trip_id):
                 )
                 session["destinations"] = [asdict(dest) for dest in trip_destinations]
                 return render_template(
-                    "edit_trip.html", trip=form_data, destinations=trip_destinations
+                    "edit_trip.html",form_data=form_data or {}, trip=result, destinations=trip_destinations
                 )
 
             except GeocodingServiceError:
@@ -172,7 +179,8 @@ def edit_trip(trip_id):
                     "Geocoding service unavailabe: Please try again later and make sure you have an active internet connection",
                     "danger",
                 )
-                return redirect(url_for("edit_trip", trip_id=trip_id))
+            return render_template("edit_trip.html",form_data=form_data or {}, trip=result)
+
 
             
         if action == "save":
@@ -193,7 +201,8 @@ def edit_trip(trip_id):
             if trip_destination is None:
                 print("Error: Selected destination not found in session.")
                 flash("please select one of the destinations","warning")
-                return redirect(url_for("edit_trip", trip_id=trip_id))
+                return render_template("edit_trip.html",form_data=form_data or {}, trip=result)
+
             try:
                 result.place_id = place_id
                 start_date = date.fromisoformat(request.form.get("start_date"))
@@ -201,10 +210,11 @@ def edit_trip(trip_id):
                 budget = float(request.form.get("budget"))
                 if budget < 0:
                     flash("Budget can Not be Negative.", "danger")
-                    return redirect(url_for("edit_trip", trip_id=trip_id))
+                    return render_template("edit_trip.html",form_data=form_data or {}, trip=result)
                 if end_date < start_date:
                     flash("End date cannot be before start date.", "danger")
-                    return redirect(url_for("edit_trip", trip_id=trip_id))
+                    return render_template("edit_trip.html",form_data=form_data or {}, trip=result)
+
                 result.start_date = start_date
                 result.end_date = end_date
                 result.budget = budget
@@ -222,10 +232,26 @@ def edit_trip(trip_id):
 
             except ValueError:
                 flash("A field has inccorect value ,please insert correct value")
-                return redirect(url_for("edit_trip", trip_id=trip_id))
+                return render_template("edit_trip.html",form_data=form_data or {}, trip=result)
 
-    return render_template("edit_trip.html", trip=result)
+    return render_template("edit_trip.html",form_data=form_data or {}, trip=result)
 
+
+
+@app.route("/delete/<int:trip_id>" , methods=["POST"])
+@login_required
+def delete_trip(trip_id):
+    statement= select(Trips).where(Trips.id == trip_id).where(Trips.user_id == current_user.id)
+    trip = db.session.execute(statement).scalar_one_or_none()
+    if trip:
+        db.session.delete(trip)
+        db.session.commit()
+        print('deleted')
+        flash("delete success", "success")
+        return redirect(url_for('dashboard'))
+    else:
+        flash("delete failed", "danger")
+        abort(404)
 
 
 @app.route("/dashboard")
@@ -307,5 +333,8 @@ def signup():
     return render_template("signup.html")
 
 
+@app.route('/ping')
+def ping():
+    return 'ping received'
 if __name__ == "__main__":
     app.run("127.0.0.1", port=8080, debug=True)
