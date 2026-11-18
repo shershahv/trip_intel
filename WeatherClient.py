@@ -23,6 +23,7 @@ class WeatherClientError(Exception):
 
 
 class WeatherClient:
+    ''' This class is responsible for interacting with the Open-Meteo API to fetch weather forecasts based on latitude and longitude. It handles API requests, response parsing, and error handling. '''
     def __init__(self, api_timeout=10):
         self.api_url = "https://api.open-meteo.com/v1/forecast"
         self.api_timeout = api_timeout
