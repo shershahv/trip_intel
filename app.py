@@ -26,12 +26,20 @@ from werkzeug.security import check_password_hash, generate_password_hash
 from GeocodingClient import Destination, GeocodingClient, GeocodingServiceError
 from models import Trips, Users, db
 from TripService import TripService
+from WeatherClient import WeatherClient, WeatherClientError
+from WeatherService import WeatherService
+
+
 
 load_dotenv()
 # API clients
 geoapify_api_key = os.getenv("GEOAPIFY_API_KEY")
 
 geocoding_client = GeocodingClient(api_key=geoapify_api_key)
+
+weather_client = WeatherClient(10)
+weather_service = WeatherService(weather_client=weather_client)
+
 
 # App and configs
 app = Flask("TripIntel", template_folder="./templates", static_folder="./static")
@@ -271,9 +279,15 @@ def view_trip(trip_id):
         select(Trips).where(Trips.user_id == current_user.id).where(Trips.id == trip_id)
     )
     result = db.session.execute(query).scalar_one_or_none()
-    if result:
-        return render_template("view_trip.html", trip=result)
 
+    if result:
+        try:   
+            weather = weather_service.get_trip_weather_forecast(trip=result)
+            return render_template("view_trip.html", trip=result, weather_forecast=weather)
+
+        except WeatherClientError as e:
+            flash(f'WeatherClient Error: {e}',category="warning")
+            return render_template("view_trip.html", trip=result, weather_forecast=None)
     abort(404)
 
 

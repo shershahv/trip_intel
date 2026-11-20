@@ -1,8 +1,7 @@
-
 {% extends 'base.html' %}
 
 {% block title %}
-    {{ trip.trip_name }} - TripIntel
+{{ trip.trip_name }} - TripIntel
 {% endblock %}
 
 {% block content %}
@@ -45,12 +44,13 @@
                         <i class="bi bi-pencil me-2"></i>
                         Edit Trip
                     </a>
-                    <form action="{{ url_for('delete_trip', trip_id=trip.id ) }}" method="POST" class="form" onsubmit="return confirm('Are you sure you want to delete this trip?')">
-                        <button type="submit" class="form-control btn btn-danger px-3 " >
+                    <form action="{{ url_for('delete_trip', trip_id=trip.id ) }}" method="POST" class="form"
+                        onsubmit="return confirm('Are you sure you want to delete this trip?')">
+                        <button type="submit" class="form-control btn btn-danger px-3 ">
 
-                            
-                                Delete Trip
-                            
+
+                            Delete Trip
+
                         </button>
                     </form>
                 </div>
@@ -61,15 +61,161 @@
     </div>
 
 
-    <!-- Trip Overview -->
-    <div class="mb-4">
-        <h3 class="fw-bold mb-1">Trip Overview</h3>
-        <p class="text-muted">
-            All the essential details for your upcoming adventure.
-        </p>
-    </div>
 
     <div class="row g-4 mb-5">
+<!-- Trip Weather -->
+        <div class="card border-0 shadow-sm rounded-4 mb-5">
+
+            <div class="card-body p-4 p-lg-5">
+
+                <!-- Header -->
+                <div class="d-flex flex-column flex-md-row
+                    justify-content-between align-items-md-center
+                    gap-3 mb-4">
+
+                    <div>
+                        <h4 class="fw-bold mb-1">
+                            <i class="bi bi-cloud-sun text-primary me-2"></i>
+                            Weather Forecast for the next 15 days
+                        </h4>
+
+                        <p class="text-muted mb-0">
+                            Daily temperatures for {{ trip.trip_destination }},
+                            {{ trip.country }}
+                        </p>
+                    </div>
+
+
+
+                </div>
+
+
+                <!-- Forecast Content -->
+                {% if weather_forecast and weather_forecast.daily_forecasts %}
+
+                <div class="row g-3">
+
+                    {% for day in weather_forecast.daily_forecasts %}
+
+                    <div class="col-6 col-md-4 col-xl-3">
+
+                        <div class="border rounded-4 p-3 text-center h-100">
+
+                            <!-- Date -->
+                            <p class="fw-semibold small mb-3">
+                                {{ day.date }}
+                            </p>
+
+                            <!-- Weather Icon -->
+                            {% if day.weather_condition == "Sunny" %}
+                            <i class="bi bi-sun display-6 text-primary mb-3 d-block"></i>
+
+                            {% elif day.weather_condition == "Cloudy" %}
+                            <i class="bi bi-cloud-sun display-6 text-primary mb-3 d-block"></i>
+                            {% elif day.weather_condition == "Rainy" %}
+                            <i class="bi bi-cloud-rain display-6 text-primary mb-3 d-block"></i>
+
+                            {% elif day.weather_condition == "Foggy" %}
+                            <i class="bi bi-cloud-fog display-6 text-primary mb-3 d-block"></i>
+                            {% else %}
+                            <i class="bi bi-cloud-snow display-6 text-primary mb-3 d-block"></i>
+
+                            {% endif %}
+
+                            <!-- Temperature Range -->
+                            <div class="d-flex justify-content-center
+                                        align-items-center gap-2">
+
+                                <span class="fw-bold text-danger">
+                                    {{ day.temperature_max }}°
+                                </span>
+
+                                <span class="text-muted small">/</span>
+
+                                <span class="text-primary">
+                                    {{ day.temperature_min }}°
+                                </span>
+
+                            </div>
+
+                            <p class="text-muted small mt-2 mb-0">
+                                High / Low
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+
+                <!-- Forecast Information -->
+                <div class="bg-light rounded-3 p-3 mt-4">
+
+                    <div class="d-flex align-items-start gap-2">
+
+                        <i class="bi bi-info-circle text-primary mt-1"></i>
+
+                        <p class="small text-muted mb-0">
+                            Forecast temperatures are shown in Celsius.
+                            Actual weather conditions may change as your
+                            travel dates approach.
+                        </p>
+
+                        
+                    </div>
+
+                    <div class="d-flex align-items-start gap-2">
+
+                        
+
+                        <i class="bi bi-info-circle text-primary mt-1"></i>
+                        <p class="small text-muted mb-0">
+                            This is only the forecast for the next 15 days, If your trip date is further than 15 days
+                            forecasts are not available for now.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                {% else %}
+
+                <!-- No Forecast Available -->
+                <div class="text-center bg-light rounded-4 p-4 p-md-5">
+
+                    <i class="bi bi-cloud-sun display-4 text-muted mb-3"></i>
+
+                    <h5 class="fw-semibold">
+                        Weather forecast unavailable
+                    </h5>
+
+                    <p class="text-muted mb-0">
+                        Forecast information for this trip is not currently available.
+                    </p>
+
+                </div>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+     </div>
+    <div class="row g-4 mb-5">
+
+        
+        <!-- Trip Overview -->
+        <div class="mb-4">
+            <h3 class="fw-bold mb-1">Trip Overview</h3>
+            <p class="text-muted">
+                All the essential details for your upcoming adventure.
+            </p>
+        </div>
 
         <!-- Destination -->
         <div class="col-12 col-md-6 col-xl-3">

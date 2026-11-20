@@ -266,7 +266,7 @@
                 alt="Istanbul skyline"><span
                 class="badge text-bg-success position-absolute top-0 end-0 m-3">Planned</span></div>
             <div class="p-3 p-md-4">
-              <h2 class="h5 fw-bold mb-3" id="summaryTitle">Istanbul Adventure</h2>
+              <h2 class="h5 fw-bold mb-3" id="summaryTitle">{{trip.trip_name}}</h2>
               <div class="summary-row"><i class="bi bi-calendar3"></i><span id="summaryDates">Apr 10, 2026 – Apr 20,
                   2026</span></div>
               <div class="summary-row"><i class="bi bi-clock"></i><span><span id="summaryDuration">11</span> days</span>
@@ -275,8 +275,8 @@
                     id="summaryCurrency">USD</span></span></div>
               <div class="summary-divider"></div>
               <h3 class="h6 fw-bold mb-3"><i class="bi bi-geo-alt me-2"></i>Destination Details</h3>
-              <div class="small text-secondary mb-2">Istanbul, Türkiye</div>
-              <div class="small text-secondary mb-3" id="summaryCoordinates">41.0082° N, 28.9784° E</div>
+              <div class="small text-secondary mb-2">{{trip.trip_destination}}, {{trip.state}}, {{trip.country}}</div>
+              <div class="small text-secondary mb-3" id="summaryCoordinates">{{trip.latitude}} ,  {{trip.longitude}} </div>
               <div class="rounded-3 bg-light p-3 text-center mb-3"><i class="bi bi-map fs-3 text-primary"></i>
                 <div class="small text-secondary mt-1">Destination map preview</div>
                 <div class="small">Map integration can be added here.</div>
