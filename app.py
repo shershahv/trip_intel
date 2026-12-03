@@ -28,17 +28,19 @@ from models import Trips, Users, db
 from TripService import TripService
 from WeatherClient import WeatherClient, WeatherClientError
 from WeatherService import WeatherService
-
+from PlacesClient import PlacesClient
 
 
 load_dotenv()
 # API clients
 geoapify_api_key = os.getenv("GEOAPIFY_API_KEY")
-
+places_client_api_key = os.getenv("OPENTRIPMAP_API_KEY")
 geocoding_client = GeocodingClient(api_key=geoapify_api_key)
 
 weather_client = WeatherClient(10)
 weather_service = WeatherService(weather_client=weather_client)
+
+# places_client = PlacesClient()
 
 
 # App and configs

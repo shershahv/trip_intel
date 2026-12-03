@@ -56,12 +56,12 @@ class GeocodingClient:
 
         try:
             response_json = response.json()
+            return self.parse_results(response_json)
 
         except json.JSONDecodeError:
             print("Error: Failed to decode JSON response")
             raise
 
-        return self.parse_results(response_json)
 
     # Parse Results
     def parse_results(self, response_json) -> list[Destination]:
