@@ -25,10 +25,11 @@ from werkzeug.security import check_password_hash, generate_password_hash
 
 from GeocodingClient import Destination, GeocodingClient, GeocodingServiceError
 from models import Trips, Users, db
+from PlacesClient import PlacesClient, PlacesClientError
+from PlacesService import PlacesService
 from TripService import TripService
 from WeatherClient import WeatherClient, WeatherClientError
 from WeatherService import WeatherService
-from PlacesClient import PlacesClient
 
 
 load_dotenv()
@@ -40,7 +41,8 @@ geocoding_client = GeocodingClient(api_key=geoapify_api_key)
 weather_client = WeatherClient(10)
 weather_service = WeatherService(weather_client=weather_client)
 
-# places_client = PlacesClient()
+places_client = PlacesClient(api_key=places_client_api_key)
+places_service = PlacesService(places_client=places_client)
 
 
 # App and configs
@@ -283,13 +285,24 @@ def view_trip(trip_id):
     result = db.session.execute(query).scalar_one_or_none()
 
     if result:
+        weather  = None
+        places = None
+        
         try:   
             weather = weather_service.get_trip_weather_forecast(trip=result)
-            return render_template("view_trip.html", trip=result, weather_forecast=weather)
+            
 
         except WeatherClientError as e:
             flash(f'WeatherClient Error: {e}',category="warning")
-            return render_template("view_trip.html", trip=result, weather_forecast=None)
+        
+        try:
+            places = places_service.get_nearby_places(trip=result)
+            
+        except PlacesClientError as e:
+            flash(f'PlacesClient Error: {e}',category="warning")
+        
+        return render_template("view_trip.html", trip=result, weather_forecast=weather, nearby_places=places)
+        
     abort(404)
 
 

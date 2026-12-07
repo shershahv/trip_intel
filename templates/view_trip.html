@@ -496,6 +496,92 @@
 
     </div>
 
+
+<!-- Nearby Places -->
+<div class="row mb-5">
+    <div class="col-12">
+        <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-body p-4">
+
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h4 class="fw-bold mb-1">Nearby Places</h4>
+                        <p class="text-muted mb-0">
+                            Explore interesting places around your destination.
+                        </p>
+                    </div>
+
+                    {% if nearby_places %}
+                        <span class="badge bg-primary rounded-pill">
+                            {{ nearby_places | length }} places
+                        </span>
+                    {% endif %}
+                </div>
+
+                {% if nearby_places %}
+                    <div class="row g-3">
+                        {% for place in nearby_places %}
+                            <div class="col-md-6 col-lg-4">
+                                <div class="card h-100 border rounded-3">
+                                    <div class="card-body">
+
+                                        <h6 class="fw-bold mb-2">
+                                            {{ place.name or "Unnamed Place" }}
+                                        </h6>
+
+                                        {% if place.kinds %}
+                                            <div class="mb-3">
+                                                {% for kind in place.kinds %}
+                                                    <span class="badge bg-light text-secondary border me-1 mb-1">
+                                                        {{ kind | replace("_", " ") }}
+                                                    </span>
+                                                {% endfor %}
+                                            </div>
+                                        {% endif %}
+
+                                        <div class="small text-muted mb-3">
+                                            <div class="mb-2">
+                                                <i class="bi bi-star-fill text-warning me-1"></i>
+                                                Rating: {{ place.rating }}
+                                            </div>
+
+                                            <div>
+                                                <i class="bi bi-geo-alt me-1"></i>
+                                                Distance: {{ (place.distance / 1000) | round(1) }} km
+                                            </div>
+                                        </div>
+
+                                        <a
+                                            href="https://www.google.com/maps/search/?api=1&query={{ place.latitude }},{{ place.longitude }}"
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            class="btn btn-outline-primary btn-sm w-100"
+                                        >
+                                            <i class="bi bi-map me-1"></i>
+                                            View on Map
+                                        </a>
+
+                                    </div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+
+                {% else %}
+                    <div class="text-center py-4">
+                        <i class="bi bi-geo-alt text-muted fs-1"></i>
+                        <p class="text-muted mt-2 mb-0">
+                            No nearby places found for this destination.
+                        </p>
+                    </div>
+                {% endif %}
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
 </div>
 
 {% endblock %}
